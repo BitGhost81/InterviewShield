@@ -21,6 +21,34 @@ import java.util.Random;
 
 @Service
 public class SessionService {
+    public record ProblemUpdate(String problemStatement, Long revision) {}
+
+    public Map<String, Object> getProblem(String code, String email) {
+        return problemResponse(authorization.requireParticipant(code, email));
+    }
+
+    private Map<String, Object> problemResponse(InterviewSession session) {
+        return Map.of("problemStatement", session.getProblemStatement() == null ? "" : session.getProblemStatement(),
+            "revision", session.getVersion(), "status", session.getStatus());
+    }
+
+    @Transactional
+    public Map<String, Object> updateProblem(String code, String email, ProblemUpdate request) {
+        InterviewSession session = authorization.requireOwner(code, email);
+        authorization.requireActiveParticipant(code, email);
+        if (request.problemStatement() == null || request.problemStatement().length() > 10000
+                || request.revision() == null || request.revision() < 0) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.BAD_REQUEST, "A problem statement of at most 10000 characters and a revision are required");
+        }
+        if (session.getVersion() != request.revision()) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.CONFLICT, "Session changed. Review the latest statement before saving again.");
+        }
+        session.setProblemStatement(request.problemStatement());
+        return problemResponse(sessionRepository.saveAndFlush(session));
+    }
+
     private static final int TITLE_MAX_LENGTH = 150;
     private static final int SESSION_EXPIRATION_HOURS = 3;
     private static final String STATUS_ACTIVE = "ACTIVE";

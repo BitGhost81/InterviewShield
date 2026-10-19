@@ -149,9 +149,11 @@ class GeminiCopilotHandler(BaseHTTPRequestHandler):
             self.wfile.write(out_bytes)
 
 def run():
-    server_address = ('127.0.0.1', 8000)
+    host = os.getenv("AI_HOST", "127.0.0.1")
+    port = int(os.getenv("AI_PORT", "8000"))
+    server_address = (host, port)
     httpd = ThreadingHTTPServer(server_address, GeminiCopilotHandler)
-    print("Gemini Copilot service running on http://127.0.0.1:8000 (threaded)")
+    print(f"Gemini Copilot service running on http://{host}:{port} (threaded)")
     httpd.serve_forever()
 
 if __name__ == "__main__":

@@ -1,0 +1,5 @@
+[     137ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[    8856ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[  110883ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[ 2270344ms] [LOG] [vite] server connection lost. Polling for restart... @ https://localhost:5173/@vite/client:864
+[ 2270993ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/96RKQ0/problem:0

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "skills": {
+    "gpt-taste": {
+      "source": "tasteskill/tasteskill",
+      "sourceType": "github",
+      "skillPath": "gpt-taste/SKILL.md",
+      "computedHash": "b8cc78345c0aa409ba310907e9c551124fc761189b2f4dea8433292ac4c0c949"
+    },
+    "image-to-code": {
+      "source": "tasteskill/tasteskill",
+      "sourceType": "github",
+      "skillPath": "image-to-code/SKILL.md",
+      "computedHash": "94eab8f40dc11b6b522808a3b6b2b4931efd6c5b73a724861ea17038b3054383"
+    },
+    "web-design-guidelines": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "computedHash": "d8e7d3afe37dcc8a97b99ffb5afdb4d0919ae0092ea8b68f44eb201f035e33ac"
+    }
+  }
+}

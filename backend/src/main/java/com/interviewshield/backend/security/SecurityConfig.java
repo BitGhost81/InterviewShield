@@ -1,8 +1,10 @@
 package com.interviewshield.backend.security;
 
 import java.util.List;
+import java.util.Arrays;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -28,6 +30,9 @@ public class SecurityConfig {
     @Autowired
     private JwtFilter jwtFilter;
 
+    @Value("${app.cors.allowed-origin-patterns}")
+    private String allowedOriginPatterns;
+
     @Bean
     public UserDetailsService userDetailsService() {
         return new InMemoryUserDetailsManager();
@@ -46,6 +51,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/sessions/mine").hasRole("INTERVIEWER")
                 .requestMatchers(HttpMethod.POST, "/api/sessions/*/end").hasRole("INTERVIEWER")
                 .requestMatchers(HttpMethod.PUT, "/api/sessions/*/end").hasRole("INTERVIEWER")
+                .requestMatchers(HttpMethod.PUT, "/api/sessions/*/problem").hasRole("INTERVIEWER")
                 .requestMatchers(HttpMethod.DELETE, "/api/sessions/*").hasRole("INTERVIEWER")
                 .requestMatchers(HttpMethod.GET, "/api/logs/**").hasRole("INTERVIEWER")
                 .requestMatchers(HttpMethod.POST, "/api/logs").hasRole("CANDIDATE")
@@ -67,19 +73,10 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOriginPatterns(List.of(
-            "http://localhost:*",
-            "https://localhost:*",
-            "http://127.0.0.1:*",
-            "https://127.0.0.1:*",
-            "http://192.168.*:*",
-            "https://192.168.*:*",
-            "http://10.*:*",
-            "https://10.*:*",
-            "http://172.16.*:*",
-            "https://172.16.*:*",
-            "http://172.31.*:*"
-        ));
+        config.setAllowedOriginPatterns(Arrays.stream(allowedOriginPatterns.split(","))
+            .map(String::trim)
+            .filter(origin -> !origin.isEmpty())
+            .toList());
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setAllowCredentials(true);

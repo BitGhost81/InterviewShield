@@ -12,6 +12,11 @@ import { useWebRTCCall } from './hooks/useWebRTCCall';
 import { ConnectionStatus } from './components/ConnectionStatus';
 import { VideoCallPanel } from './components/VideoCallPanel';
 import { CopilotDrawer } from './components/CopilotDrawer';
+import './candidate-workspace.css';
+import './interviewer-workspace.css';
+import { useSessionProblem } from './hooks/useSessionProblem';
+import { ProblemEditor } from './components/ProblemEditor';
+import { ResizableWorkspace } from './components/ResizableWorkspace';
 
 const API = import.meta.env.VITE_API_URL || '/api';
 
@@ -42,7 +47,11 @@ export default function MonitorPage() {
     const [selectedCandidate, setSelectedCandidate] = useState(null);
     const [candidateNames, setCandidateNames] = useState({});
     const [endingSession, setEndingSession] = useState(false);
-    const [copilotOpen, setCopilotOpen] = useState(false);
+    const [reportOpen, setReportOpen] = useState(false);
+    const [secondaryPanel, setSecondaryPanel] = useState('submitted');
+    const reportDialogRef = React.useRef(null);
+    const monacoRef = React.useRef(null);
+    const layoutMonaco = React.useCallback(() => monacoRef.current?.layout(), []);
     const [aiReportData, setAiReportData] = useState(null);
     const [aiRefreshNonce, setAiRefreshNonce] = useState(0);
     const [retryingAi, setRetryingAi] = useState(false);
@@ -50,6 +59,7 @@ export default function MonitorPage() {
     const audioUploadedRef = React.useRef(false);
     const reportRefreshRef = React.useRef(null);
     const token = localStorage.getItem('token');
+    const problemState = useSessionProblem(sessionCode, token, Boolean(session));
     const userRole = localStorage.getItem('userRole');
     const headers = React.useMemo(() => ({ Authorization: `Bearer ${token}` }), [token]);
     const [liveCode, setLiveCode] = useState(null);
@@ -120,6 +130,7 @@ export default function MonitorPage() {
         role: 'interviewer',
         token,
         onMessage: (message) => {
+            if ([MESSAGE_TYPES.PROBLEM_UPDATED, MESSAGE_TYPES.PRESENCE].includes(message.type)) problemState.refresh();
             if (message.type === MESSAGE_TYPES.ACTIVITY_SAVED || message.type === MESSAGE_TYPES.PRESENCE) reportRefreshRef.current?.trigger();
             if (message.type === MESSAGE_TYPES.ERROR && message.payload?.code === 'session_ended') {
                 setSession((prev) => ({ ...(prev || {}), status: 'ENDED' }));
@@ -415,255 +426,152 @@ export default function MonitorPage() {
         return `C#${idStr}`;
     };
 
-    const activeCandidateName = activeCandidateId ? getCandidateDisplayName(activeCandidateId) : 'Candidate';
+    const workspaceCandidateId = selectedCandidate || activeCandidateId || session?.candidateId || historicalAlertEntries[0]?.[0];
+    const workspaceCandidateName = workspaceCandidateId ? getCandidateDisplayName(workspaceCandidateId) : 'Awaiting candidate';
+    const workspaceStats = alerts[String(workspaceCandidateId)] || activeCandidateStats;
+    const submittedCode = report?.logs?.findLast(log => log.eventType === 'CODE_SUBMIT')?.eventData;
+
+    // The persistent workspace exposes the existing mirror/report without a
+    // preliminary "View" click. Existing subscriptions still own all updates.
+    useEffect(() => {
+        if (!workspaceCandidateId) return;
+        setLiveCode(String(workspaceCandidateId));
+        setSelectedCandidate(String(workspaceCandidateId));
+    }, [workspaceCandidateId]);
+
+    useEffect(() => {
+        if (session?.status && session.status !== 'ACTIVE' && workspaceCandidateId) setReportOpen(true);
+    }, [session?.status, workspaceCandidateId]);
+
+    useEffect(() => {
+        const dialog = reportDialogRef.current;
+        if (reportOpen && dialog && !dialog.open) dialog.showModal();
+        else if (!reportOpen && dialog?.open) dialog.close();
+    }, [reportOpen]);
 
     if (!token || userRole !== 'INTERVIEWER') {
         return null;
     }
 
     return (
-        <div className="min-h-screen text-white pb-16 relative">
-            {(firebase.error || firebaseWarning) && (
-                <div role="status" className="px-6 py-2 text-xs text-amber bg-amber/10">
-                    {firebase.error || firebaseWarning}
+        <div className="candidate-workspace interviewer-workspace">
+            <a className="candidate-skip" href="#interviewer-editor">Skip to live code</a>
+            <header className="candidate-header">
+                <Link to="/" className="candidate-brand">
+                    <span className="candidate-brand-mark">
+                        <svg width="23" height="25" viewBox="0 0 20 22" fill="none" aria-hidden="true">
+                            <path d="M10 1 18.5 4.7v5.7c0 4.7-3.6 8.6-8.5 10C5.1 19 1.5 15.1 1.5 10.4V4.7L10 1Z" stroke="currentColor" strokeWidth="1.5" />
+                            <path d="m5.7 10.6 2.7 2.7 5.8-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                    </span>
+                    <span>CodeLock</span>
+                </Link>
+                <div className="candidate-session-pill"><span>Session:</span><strong title={session?.title}>{session?.title || sessionCode}</strong></div>
+                <div className="candidate-connection" aria-label="Relay and participant connection status">
+                    <ConnectionStatus realtimeStatus={realtimeStatus} presence={presence} />
                 </div>
-            )}
-            {(operationError || call.recordingError) && <div role="alert" className="px-6 py-2 text-xs text-amber bg-amber/10">{operationError || call.recordingError}</div>}
-            {/* Navbar */}
-            <header className="px-6 py-3.5 border-b border-white/10 glass-subtle sticky top-0 z-30">
-                <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-6">
-                        <Link to="/" className="inline-flex items-center gap-2.5 group">
-                            <span className="grid place-items-center w-8 h-8 rounded-xl bg-gradient-to-br from-mint via-cyan to-violet shadow-[0_0_14px_rgba(76,229,232,0.35)]">
-                                <svg className="w-4 h-4" viewBox="0 0 20 22" fill="none">
-                                    <path d="M10 1 18.5 4.7v5.7c0 4.7-3.6 8.6-8.5 10C5.1 19 1.5 15.1 1.5 10.4V4.7L10 1Z" stroke="#071014" strokeWidth="1.5" />
-                                    <path d="m5.7 10.6 2.7 2.7 5.8-6" stroke="#071014" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                            </span>
-                            <span className="font-display font-bold text-lg tracking-tight hidden sm:inline">CodeLock</span>
-                        </Link>
-
-                        <div className="flex items-center gap-3 text-xs">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 border border-white/10">
-                                <span className="text-white/40">Session:</span>
-                                <span className="font-mono text-cyan font-bold tracking-wider">{sessionCode}</span>
-                            </span>
-                            <ConnectionStatus realtimeStatus={realtimeStatus} presence={presence} />
-                        </div>
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                        <button
-                            type="button"
-                            onClick={() => setCopilotOpen(true)}
-                            className="px-3.5 py-1.5 bg-mint/10 hover:bg-mint/20 text-mint border border-mint/30 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all shadow-[0_0_12px_rgba(76,229,232,0.15)]"
-                        >
-                            <span className="w-2 h-2 rounded-full bg-mint animate-pulse" />
-                            AI Copilot
+                <span className="candidate-role">Interviewer workspace</span>
+                <div className="candidate-actions">
+                    {session?.status === 'ACTIVE' && (
+                        <button onClick={endSession} disabled={endingSession} className="candidate-button interviewer-end">
+                            {endingSession ? 'Ending...' : 'End Session'}
                         </button>
-
-                        {session?.status === 'ACTIVE' && (
-                            <button
-                                type="button"
-                                onClick={endSession}
-                                disabled={endingSession}
-                                className="px-4 py-1.5 text-xs font-semibold rounded-xl text-red-300 hover:text-red-200 hover:bg-red-500/10 border border-red-500/25 transition-all disabled:opacity-50"
-                            >
-                                {endingSession ? 'Ending...' : 'End Session'}
-                            </button>
-                        )}
-                        <button
-                            type="button"
-                            onClick={() => navigate('/dashboard')}
-                            className="button-ghost px-4 py-1.5 text-xs font-semibold"
-                        >
-                            ← Back to Dashboard
-                        </button>
-                    </div>
+                    )}
+                    <button type="button" onClick={() => navigate('/dashboard')} className="candidate-button">← Dashboard</button>
                 </div>
             </header>
+            {(firebase.error || firebaseWarning) && <div role="status" className="candidate-warning">{firebase.error || firebaseWarning}</div>}
+            {(operationError || call.recordingError) && <div role="alert" className="candidate-warning">{operationError || call.recordingError}</div>}
 
-            <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-8">
-                {/* Live Monitoring Section */}
-                <section className="mb-10">
-                    <div className="flex items-center justify-between mb-5">
-                        <div className="flex items-center gap-2.5">
-                            <span className="w-2.5 h-2.5 rounded-full bg-amber shadow-[0_0_10px_#fdbb5e] animate-pulse" />
-                            <h1 className="font-display font-bold text-2xl tracking-tight text-white">Live Proctoring & Feed</h1>
+            <main className="interviewer-layout">
+                <aside className="candidate-sidebar interviewer-sidebar" aria-label="Session, video and candidate">
+                    <VideoCallPanel {...call} variant="candidate" remoteLabel="Candidate" />
+                    <section className="candidate-panel candidate-details interviewer-candidate" aria-labelledby="interviewer-candidate-title">
+                        <h2 id="interviewer-candidate-title">
+                            {candidatePhoto ? <img width="32" height="32" src={`data:image/jpeg;base64,${candidatePhoto}`} alt="Candidate reference photo" /> : <span className="interviewer-avatar">{getCandidateInitial(workspaceCandidateId)}</span>}
+                            Candidate Info
+                        </h2>
+                        <dl>
+                            <div><dt>Name</dt><dd>{workspaceCandidateName}</dd></div>
+                            <div><dt>Presence</dt><dd>{candidateConnected ? 'Connected' : session?.status === 'ACTIVE' ? 'Offline / awaiting join' : 'Session ended'}</dd></div>
+                            <div><dt>Session Code</dt><dd>{sessionCode}</dd></div>
+                        </dl>
+
+                    </section>
+                </aside>
+
+                <ResizableWorkspace onResize={layoutMonaco}>
+                    <section className="candidate-panel candidate-editor" aria-label="Read-only live candidate code">
+                        <div className="candidate-editor-bar">
+                            <h2><span aria-hidden="true">▤</span> solution.js</h2>
+                            <span className="candidate-language">JavaScript · Read only</span>
                         </div>
-                    </div>
-
-                    {/* Top row: Video Call & Status Banner */}
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6 items-start">
-                        <div className="lg:col-span-1">
-                            <VideoCallPanel {...call} />
+                        <div id="interviewer-editor" className="candidate-monaco" tabIndex={-1}>
+                            <Editor
+                                onMount={editor => { monacoRef.current = editor; editor.layout(); }}
+                                height="100%"
+                                language="javascript"
+                                value={candidateCode}
+                                beforeMount={monaco => monaco.editor.defineTheme('codelock-monitor', {
+                                    base: 'vs-dark', inherit: true, rules: [],
+                                    colors: { 'editor.background': '#061426', 'editorLineNumber.foreground': '#8d9fbb', 'editor.lineHighlightBackground': '#0a1d34' },
+                                })}
+                                theme="codelock-monitor"
+                                options={{
+                                    readOnly: true,
+                                    fontSize: 16,
+                                    fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
+                                    minimap: { enabled: false },
+                                    lineNumbers: 'on',
+                                    automaticLayout: true,
+                                    padding: { top: 16, bottom: 16 },
+                                }}
+                            />
                         </div>
-
-                        <div className="lg:col-span-2 space-y-4">
-                            <div className={`rounded-2xl p-4 text-xs font-medium border flex items-center gap-3 ${
-                                candidateConnected
-                                    ? 'bg-mint/10 border-mint/25 text-mint shadow-[0_0_15px_rgba(76,229,232,0.1)]'
-                                    : 'glass-subtle text-white/50 border-white/10'
-                            }`}>
-                                <span className={`w-2 h-2 rounded-full ${candidateConnected ? 'bg-mint' : 'bg-white/30'}`} />
-                                <span>
-                                    {candidateConnected
-                                        ? 'Candidate is connected. Live synchronization and proctoring are active.'
-                                        : 'Waiting for candidate to join this session...'}
-                                </span>
-                            </div>
-
-                            {/* Active Candidate Card */}
-                            {candidateConnected && (
-                                <div className={`glass rounded-2xl p-6 border transition-all ${
-                                    activeCandidateStats?.tabSwitches > 3 ? 'border-amber/40 shadow-[0_0_20px_rgba(253,187,94,0.15)]' : 'border-white/15'
-                                }`}>
-                                    <div className="flex items-center justify-between mb-4">
-                                        <div className="flex items-center gap-3">
-                                            {candidatePhoto ? (
-                                                <img
-                                                    src={`data:image/jpeg;base64,${candidatePhoto}`}
-                                                    alt={activeCandidateName}
-                                                    className="w-10 h-10 rounded-full object-cover border border-mint/40 shadow-md"
-                                                />
-                                            ) : (
-                                                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-mint via-cyan to-violet grid place-items-center text-ink font-display font-bold text-xs shadow-md uppercase">
-                                                    {getCandidateInitial(activeCandidateId)}
-                                                </div>
-                                            )}
-                                            <div>
-                                                <div className="font-display font-semibold text-base text-white">
-                                                    {activeCandidateName}
-                                                </div>
-                                                <div className="text-white/45 text-xs">
-                                                    Last activity: {activeCandidateStats?.lastAlert ? new Date(activeCandidateStats.lastAlert).toLocaleTimeString() : 'Live now'}
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div className="text-right">
-                                            <div className={`font-display font-bold text-3xl ${activeCandidateStats?.tabSwitches > 3 ? 'text-amber' : 'text-mint'}`}>
-                                                {activeCandidateStats?.tabSwitches || 0}
-                                            </div>
-                                            <div className="text-white/40 text-[11px] uppercase tracking-wider">focus losses</div>
-                                        </div>
-                                    </div>
-
-                                    {activeCandidateStats?.tabSwitches > 3 && (
-                                        <div className="mb-4 px-3.5 py-2 rounded-xl bg-amber/15 border border-amber/30 text-amber text-xs font-semibold flex items-center gap-2">
-                                            <span>⚠️</span>
-                                            <span>Elevated activity detected: multiple window focus loss events recorded.</span>
-                                        </div>
-                                    )}
-
-                                    <div className="flex flex-wrap gap-2.5 mt-4">
-                                        <button
-                                            onClick={() => loadReport(activeCandidateId)}
-                                            className="button-primary flex-1 py-2 text-xs font-semibold"
-                                        >
-                                            View Full Report ↗
-                                        </button>
-                                        <button
-                                            onClick={() => setLiveCode(activeCandidateId)}
-                                            className="button-ghost flex-1 py-2 text-xs font-semibold"
-                                        >
-                                            View Live Code 👁
-                                        </button>
-                                    </div>
-                                </div>
-                            )}
+                        {!candidateCode && <div className="interviewer-code-status">Waiting for candidate code{session?.status !== 'ACTIVE' ? ' or saved fallback' : ''}…</div>}
+                    </section>
+                    <section id="interviewer-bottom-panel" className="candidate-panel candidate-output" aria-label="Submitted code and problem statement">
+                        <div className="candidate-output-tabs">
+                            <button id="interviewer-submitted-button" aria-pressed={secondaryPanel === 'submitted'} aria-controls="interviewer-submitted" onClick={() => setSecondaryPanel('submitted')}>Submitted Code</button>
+                            <button id="interviewer-problem-button" aria-pressed={secondaryPanel === 'problem'} aria-controls="interviewer-problem" onClick={() => setSecondaryPanel('problem')}>Problem</button>
                         </div>
-                    </div>
-
-                    {/* Historical candidates if any */}
-                    {historicalAlertEntries.length > 0 && (
-                        <div>
-                            <h3 className="font-display font-semibold text-sm text-white/70 uppercase tracking-wider mb-3">
-                                Other Session Participants
-                            </h3>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                {historicalAlertEntries.map(([candidateId, data]) => (
-                                    <div
-                                        key={candidateId}
-                                        className={`glass rounded-2xl p-5 border ${data.tabSwitches > 3 ? 'border-amber/40' : 'border-white/10'}`}
-                                    >
-                                        <div className="flex items-center justify-between mb-3">
-                                            <div>
-                                                <div className="font-display font-semibold text-white">{getCandidateDisplayName(candidateId)}</div>
-                                                <div className="text-white/40 text-xs mt-0.5">
-                                                    Last activity: {data.lastAlert ? new Date(data.lastAlert).toLocaleTimeString() : 'N/A'}
-                                                </div>
-                                            </div>
-                                            <div className="text-right">
-                                                <div className={`font-display font-bold text-xl ${data.tabSwitches > 3 ? 'text-amber' : 'text-mint'}`}>
-                                                    {data.tabSwitches || 0}
-                                                </div>
-                                                <div className="text-white/40 text-[10px] uppercase">focus losses</div>
-                                            </div>
-                                        </div>
-
-                                        {data.currentlyAway && (
-                                            <div className="mb-3 px-3 py-1.5 rounded-lg bg-amber/15 border border-amber/25 text-amber text-xs">
-                                                ⚠️ Candidate window is currently unfocused / away
-                                            </div>
-                                        )}
-
-                                        <div className="flex gap-2">
-                                            <button
-                                                onClick={() => loadReport(candidateId)}
-                                                className="button-primary flex-1 py-1.5 text-xs font-semibold"
-                                            >
-                                                View Report
-                                            </button>
-                                            <button
-                                                onClick={() => setLiveCode(candidateId)}
-                                                className="button-ghost flex-1 py-1.5 text-xs font-semibold"
-                                            >
-                                                Live Code
-                                            </button>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
+                        <div id="interviewer-submitted" className="candidate-output-body" hidden={secondaryPanel !== 'submitted'} aria-labelledby="interviewer-submitted-button">
+                            <pre>{submittedCode ?? (workspaceCandidateId && !report ? 'Loading submitted code…' : 'Candidate has not submitted code yet.')}</pre>
                         </div>
-                    )}
-                </section>
-
-                {/* Live Code Mirror Container */}
-                {liveCode && (
-                    <section className="mb-10">
-                        <div className="glass rounded-[24px] overflow-hidden border border-white/15 shadow-2xl">
-                            <div className="flex items-center justify-between px-5 py-3 border-b border-white/10 bg-white/5">
-                                <div className="flex items-center gap-2.5">
-                                    <span className="w-2 h-2 rounded-[2px] bg-violet" />
-                                    <h2 className="font-display font-semibold text-sm text-white">
-                                        Live Code Mirror — {getCandidateDisplayName(liveCode)}
-                                    </h2>
-                                </div>
-                                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-mint/10 border border-mint/20 text-mint text-xs font-semibold">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-mint shadow-[0_0_6px_#4ce5e8]" />
-                                    Read-Only Mirror
-                                </span>
-                            </div>
-                            <div className="bg-[#020610]/80" style={{ height: '420px' }}>
-                                <Editor
-                                    height="420px"
-                                    language="javascript"
-                                    value={candidateCode}
-                                    theme="vs-dark"
-                                    options={{
-                                        readOnly: true,
-                                        fontSize: 13,
-                                        fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
-                                        minimap: { enabled: false },
-                                        lineNumbers: 'on',
-                                        automaticLayout: true,
-                                    }}
-                                />
-                            </div>
+                        <div id="interviewer-problem" className="candidate-output-body candidate-problem" hidden={secondaryPanel !== 'problem'} aria-labelledby="interviewer-problem-button">
+                            <ProblemEditor problem={problemState.problem} active={session?.status === 'ACTIVE'} sessionCode={sessionCode} token={token}
+                                onSaved={value => { problemState.accept(value); sendRealtime(MESSAGE_TYPES.PROBLEM_UPDATED, {}); }} onConflict={problemState.refresh} />
+                            {problemState.error && <p role="status">{problemState.error}</p>}
                         </div>
                     </section>
-                )}
+                </ResizableWorkspace>
+
+                <aside className="interviewer-insights" aria-label="AI Copilot and integrity monitoring">
+                    <section className="candidate-panel interviewer-chat" aria-label="AI Copilot conversation">
+                        <CopilotDrawer isOpen embedded session={session} sessionCode={sessionCode} activeCandidateName={workspaceCandidateName} />
+                    </section>
+                    <section className="candidate-panel interviewer-integrity" aria-labelledby="interviewer-integrity-title">
+                        <h2 id="interviewer-integrity-title"><span aria-hidden="true">◇</span> Integrity Monitoring</h2>
+                        <div className="interviewer-integrity-body">
+                            <div className="interviewer-risk">
+                                <div className={`interviewer-risk-score ${Number.isFinite(report?.riskScore) ? getRiskColor(report.riskScore) : ''}`}>
+                                    <strong>{Number.isFinite(report?.riskScore) ? report.riskScore : '—'}</strong>
+                                </div>
+                                <div><span className="candidate-eyebrow">Overall Risk Score</span><strong className={Number.isFinite(report?.riskScore) ? getRiskColor(report.riskScore) : ''}>{Number.isFinite(report?.riskScore) ? getRiskLabel(report.riskScore) : 'Awaiting report'}</strong></div>
+                            </div>
+                            <button type="button" disabled={!workspaceCandidateId} className="candidate-button interviewer-report-button" onClick={() => { loadReport(workspaceCandidateId); setReportOpen(true); }}>View Full Report ↗</button>
+                        </div>
+                    </section>
+                </aside>
+            </main>
+
+            <dialog ref={reportDialogRef} onClose={() => setReportOpen(false)} className="interviewer-report-dialog" aria-label="Full interview report">
+                <div className="interviewer-report-toolbar">
+                    <span>Interview report · {sessionCode}</span>
+                    <button type="button" className="candidate-button" onClick={() => reportDialogRef.current?.close()} aria-label="Close full report">Close ×</button>
+                </div>
+                {!report && <p role="status" className="p-6">Loading integrity report…</p>}
+                {operationError && <p role="alert" className="candidate-warning m-4">{operationError}</p>}
 
                 {/* Full Report Panel */}
                 {report && (
@@ -709,6 +617,10 @@ export default function MonitorPage() {
                             </div>
                         </div>
 
+                        {workspaceStats?.currentlyAway && <p role="status" className="interviewer-integrity-alert">Candidate is away from the interview window.</p>}
+                        {workspaceStats?.fullscreenExited && <p role="status" className="interviewer-integrity-alert">Candidate has exited fullscreen.</p>}
+                        {workspaceStats?.lastAlert && <p className="interviewer-last-activity">Last activity: {new Date(workspaceStats.lastAlert).toLocaleTimeString()}</p>}
+
                         {/* Stats Row */}
                         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-3.5 mb-8">
                             <div className="glass-subtle rounded-2xl p-4 text-center border border-white/10">
@@ -735,7 +647,7 @@ export default function MonitorPage() {
 
 
                         {/* AI Interview Report Section */}
-                        <div className="mb-8 p-5 rounded-2xl bg-white/5 border border-white/15">
+                        <div className="interviewer-ai-report mb-8 p-5 rounded-2xl bg-white/5 border border-white/15">
                             <div className="flex items-center justify-between mb-4">
                                 <div className="flex items-center gap-2">
                                     <span className="w-2.5 h-2.5 rounded-full bg-mint shadow-[0_0_8px_#4ce5e8]" />
@@ -767,7 +679,7 @@ export default function MonitorPage() {
                             )}
 
                             {aiReportData?.retryAvailable && (
-                                <button onClick={retryAi} disabled={retryingAi} className="button-primary px-4 py-2 text-xs mb-3">
+                                <button onClick={retryAi} disabled={retryingAi} className="candidate-button interviewer-retry-button">
                                     {retryingAi ? 'Starting...' : 'Retry AI report'}
                                 </button>
                             )}
@@ -920,15 +832,7 @@ export default function MonitorPage() {
                         </div>
                     </section>
                 )}
-            </main>
-
-            <CopilotDrawer
-                isOpen={copilotOpen}
-                onClose={() => setCopilotOpen(false)}
-                session={session}
-                sessionCode={sessionCode}
-                activeCandidateName={activeCandidateName}
-            />
+            </dialog>
         </div>
     );
 }

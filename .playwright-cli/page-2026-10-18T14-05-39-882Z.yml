@@ -1,0 +1,24 @@
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - link "CodeLock" [ref=e5] [cursor=pointer]:
+      - /url: /
+  - main [ref=e11]:
+    - generic [ref=e12]:
+      - generic [ref=e13]:
+        - heading "Welcome Back" [level=1] [ref=e14]
+        - paragraph [ref=e15]: Sign in to access your interview workspace
+      - generic [ref=e16]:
+        - button "Sign In" [ref=e17] [cursor=pointer]
+        - button "Register" [ref=e18] [cursor=pointer]
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - generic [ref=e21]: Email Address
+          - textbox "you@company.com" [ref=e22]
+        - generic [ref=e23]:
+          - generic [ref=e24]: Password
+          - textbox "••••••••" [ref=e25]
+        - button "Sign In ↗" [ref=e26] [cursor=pointer]
+      - generic [ref=e28]:
+        - text: New here?
+        - button "Create an account" [ref=e29] [cursor=pointer]
+  - contentinfo [ref=e30]: CodeLock — Verified sessions · End-to-end integrity

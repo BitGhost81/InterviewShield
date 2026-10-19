@@ -60,6 +60,7 @@ test('relay authorizes identity, isolation, duplicates and reconnects', { timeou
             assigned = email;
             return reply(200, { id: 2, role: 'CANDIDATE', status: 'ACTIVE' });
         }
+        if (req.url === '/api/sessions/ABC123/problem' && req.method === 'GET') return reply(200, { status: 'ACTIVE', problemStatement: 'Persisted only', revision: 7 });
         if (req.url === '/api/sessions/ABC123' && req.method === 'GET') return reply(200, { status: 'ENDED' });
         reply(404, { error: 'Session not found' });
     });
@@ -120,6 +121,15 @@ test('relay authorizes identity, isolation, duplicates and reconnects', { timeou
         assert.equal((await waitMessage(owner, m => m.type === 'activity_saved')).payload.candidateId, '2');
     });
     await t.test('cross-session and role-forged messages are rejected', async () => {
+        candidate.ws.send(JSON.stringify({ type: 'problem_updated', sessionCode: 'ABC123', payload: { problemStatement: 'forged' } }));
+        assert.equal((await waitMessage(candidate, m => m.type === 'error')).payload.code, 'unauthorized');
+        owner.ws.send(JSON.stringify({ type: 'problem_updated', sessionCode: 'OTHER' }));
+        assert.equal((await waitMessage(owner, m => m.type === 'error')).payload.code, 'session_mismatch');
+        owner.ws.send(JSON.stringify({ type: 'problem_updated', sessionCode: 'ABC123', payload: { problemStatement: 'forged', revision: 999 } }));
+        const problem = await waitMessage(candidate, m => m.type === 'problem_updated');
+        assert.equal(problem.senderRole, 'server');
+        assert.equal(problem.payload.problemStatement, 'Persisted only');
+        assert.equal(problem.payload.revision, 7);
         candidate.ws.send(JSON.stringify({ type: 'code_snapshot', sessionCode: 'OTHER' }));
         assert.equal((await waitMessage(candidate, m => m.type === 'error')).payload.code, 'session_mismatch');
         owner.ws.send(JSON.stringify({ type: 'code_delta', sessionCode: 'ABC123', payload: {} }));

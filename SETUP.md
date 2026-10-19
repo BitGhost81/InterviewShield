@@ -73,7 +73,7 @@ cd app
 npm run realtime
 ```
 
-The relay uses WSS on port `1234` by default. `API_BASE_URL` can override its Spring API base, and `REALTIME_PORT` can override the relay port.
+The relay uses WSS on port `1234` by default. `API_BASE_URL` can override its Spring API base, and `REALTIME_PORT` can override the relay port. In production behind Nginx/Caddy, set `REALTIME_TLS_ENABLED=false`, bind `REALTIME_HOST=127.0.0.1`, and proxy the public `/realtime` WebSocket path to the relay. For direct TLS, keep TLS enabled and set both `REALTIME_TLS_CERT_PATH` and `REALTIME_TLS_KEY_PATH`.
 
 ## 5. Python AI service
 
@@ -84,7 +84,15 @@ cd AI
 python gemini_copilot.py
 ```
 
-The service listens on `127.0.0.1:8000` by default. Existing `GEMINI_TRANSCRIBE_MODEL` and `GEMINI_MODEL` overrides remain optional; do not change models as part of setup.
+The service listens on `127.0.0.1:8000` by default. `AI_HOST` and `AI_PORT` can override the bind address and port. Existing `GEMINI_TRANSCRIBE_MODEL` and `GEMINI_MODEL` overrides remain optional; do not change models as part of setup.
+
+## Production configuration
+
+Build the frontend with `VITE_API_URL=/api` and leave `VITE_REALTIME_URL` unset when the reverse proxy serves `/api` and `/realtime` on the public HTTPS origin. Set `VITE_REALTIME_URL` only when the relay uses a separate public origin.
+
+Set `CORS_ALLOWED_ORIGIN_PATTERNS` to the exact public HTTPS origin, for example `https://codelock.example.com`. Spring's `PORT`, `JPA_SHOW_SQL`, and `JPA_DDL_AUTO` are configurable; keep the default local port and schema-update behavior for development.
+
+For coturn, publish UDP/TCP `3478`, TLS `5349`, and the configured UDP relay range. Build the frontend with comma-separated `VITE_TURN_URL` values for UDP, TCP, and TLS fallback plus the coturn username and credential. The TURN hostname must resolve publicly and its certificate must match that hostname.
 
 ## 6. Local verification
 

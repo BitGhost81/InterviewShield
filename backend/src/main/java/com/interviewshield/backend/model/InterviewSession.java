@@ -29,6 +29,8 @@ public class InterviewSession {
 	@Column(nullable = false, columnDefinition = "BIGINT DEFAULT 0")
 	private long version;
 
+	public long getVersion() { return version; }
+
 	public Long getCandidateId() { return candidateId; }
 	public void setCandidateId(Long candidateId) { this.candidateId = candidateId; }
 	

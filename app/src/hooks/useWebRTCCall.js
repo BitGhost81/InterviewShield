@@ -5,12 +5,14 @@ import { createInterviewRecorder } from '../media/audioRecorder';
 function getIceServers() {
     const servers = [];
     const stunUrl = import.meta.env.VITE_STUN_URL || 'stun:stun.l.google.com:19302';
-    servers.push({ urls: stunUrl });
+    const stunUrls = stunUrl.split(',').map(url => url.trim()).filter(Boolean);
+    servers.push({ urls: stunUrls.length === 1 ? stunUrls[0] : stunUrls });
 
     const turnUrl = import.meta.env.VITE_TURN_URL;
     if (turnUrl) {
+        const turnUrls = turnUrl.split(',').map(url => url.trim()).filter(Boolean);
         servers.push({
-            urls: turnUrl,
+            urls: turnUrls.length === 1 ? turnUrls[0] : turnUrls,
             username: import.meta.env.VITE_TURN_USERNAME || '',
             credential: import.meta.env.VITE_TURN_CREDENTIAL || '',
         });

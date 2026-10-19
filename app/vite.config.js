@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import fs from 'node:fs'
 import path from 'node:path'
+import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -26,16 +27,16 @@ function getCertFiles() {
   throw new Error('No SSL certificates found in app directory. Please run setup.bat or mkcert.');
 }
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   plugins: [react()],
   server: {
     host: true,
-    https: getCertFiles(),
+    https: command === 'serve' ? getCertFiles() : undefined,
     proxy: {
       '/api': {
-        target: 'http://localhost:8081',
+        target: process.env.DEV_API_TARGET || 'http://localhost:8081',
         changeOrigin: true,
       },
     },
   },
-})
+}))

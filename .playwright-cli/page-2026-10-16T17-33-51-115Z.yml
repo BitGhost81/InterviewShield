@@ -1,0 +1,520 @@
+- generic [ref=e3]:
+  - link "Skip to content" [ref=e4] [cursor=pointer]:
+    - /url: "#cl-main"
+  - banner [ref=e5]:
+    - link "CodeLock home" [ref=e6] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e7]: CodeLock
+    - navigation "Main navigation" [ref=e10]:
+      - link "Features" [ref=e11] [cursor=pointer]:
+        - /url: "#features"
+      - link "How it works" [ref=e12] [cursor=pointer]:
+        - /url: "#how-it-works"
+    - generic [ref=e13]:
+      - link "Sign in" [ref=e14] [cursor=pointer]:
+        - /url: /login
+      - link "Get started" [ref=e15] [cursor=pointer]:
+        - /url: /login
+  - main [ref=e18]:
+    - region [ref=e19]:
+      - generic [ref=e20]:
+        - generic [ref=e21]:
+          - heading "CodeLock" [level=1] [ref=e22]
+          - paragraph [ref=e23]: AI-Powered Remote Technical Interview Platform
+          - paragraph [ref=e24]:
+            - text: Conduct.
+            - generic [ref=e25]: Monitor.
+            - generic [ref=e26]: Code.
+            - generic [ref=e27]: Evaluate.
+        - figure "Illustrative workspace · Generated portraits" [ref=e28]:
+          - group "Illustrative candidate workspace with static code and fictional participants" [ref=e31]:
+            - generic [ref=e32]:
+              - generic [ref=e33]: CodeLock
+              - generic [ref=e36]:
+                - text: "Session:"
+                - strong [ref=e37]: Full stack developer
+              - generic [ref=e38]: Relay connected
+              - generic [aria-hidden] [ref=e40]:
+                - generic [ref=e41]: Run Code
+                - generic [ref=e44]: Submit Code
+              - generic [aria-hidden] [ref=e47]: End Session
+            - generic [ref=e48]:
+              - complementary [ref=e49]:
+                - generic [ref=e50]:
+                  - heading "Video Call Example" [level=3] [ref=e51]:
+                    - text: Video Call
+                    - generic [ref=e55]: Example
+                  - generic [ref=e56]:
+                    - generic [ref=e57]:
+                      - img "Generated fictional interviewer in a home office" [ref=e58]
+                      - generic [ref=e59]: Interviewer
+                    - generic [ref=e64]:
+                      - img "Generated fictional candidate wearing headphones" [ref=e65]
+                      - generic [ref=e66]: Candidate
+                  - generic [aria-hidden] [ref=e71]:
+                    - generic [ref=e72]: Mute Mic
+                    - generic [ref=e76]: Camera Off
+              - generic [ref=e80]:
+                - generic [ref=e81]:
+                  - generic [ref=e82]: solution.js
+                  - generic [aria-hidden] [ref=e85]: Read-only
+                  - generic [ref=e86]: JavaScript
+                - generic "Example JavaScript solution using a Map to find two numbers that add up to a target" [ref=e87]:
+                  - generic [ref=e88]:
+                    - generic [aria-hidden] [ref=e89]: "1"
+                    - code [ref=e90]: "function findPair(numbers, target) {"
+                  - generic [ref=e94]:
+                    - generic [aria-hidden] [ref=e95]: "2"
+                    - code [ref=e96]: const seen = new Map();
+                  - generic [ref=e99]:
+                    - generic [aria-hidden] [ref=e100]: "3"
+                    - code [ref=e101]: "for (const [i, value] of numbers.entries()) {"
+                  - generic [ref=e107]:
+                    - generic [aria-hidden] [ref=e108]: "4"
+                    - code [ref=e109]: const complement = target - value;
+                  - generic [ref=e110]:
+                    - generic [aria-hidden] [ref=e111]: "5"
+                    - code [ref=e112]: "if (seen.has(complement)) {"
+                  - generic [ref=e116]:
+                    - generic [aria-hidden] [ref=e117]: "6"
+                    - code [ref=e118]: return [seen.get(complement), i];
+                  - generic [ref=e120]:
+                    - generic [aria-hidden] [ref=e121]: "7"
+                    - code [ref=e122]: "}"
+                  - generic [ref=e124]:
+                    - generic [aria-hidden] [ref=e125]: "8"
+                    - code [ref=e126]
+                  - generic [ref=e127]:
+                    - generic [aria-hidden] [ref=e128]: "9"
+                    - code [ref=e129]: seen.set(value, i);
+                  - generic [ref=e131]:
+                    - generic [aria-hidden] [ref=e132]: "10"
+                    - code [ref=e133]: "}"
+                  - generic [ref=e135]:
+                    - generic [aria-hidden] [ref=e136]: "11"
+                    - code [ref=e137]
+                  - generic [ref=e138]:
+                    - generic [aria-hidden] [ref=e139]: "12"
+                    - code [ref=e140]: return [];
+                  - generic [ref=e142]:
+                    - generic [aria-hidden] [ref=e143]: "13"
+                    - code [ref=e144]: "}"
+                - generic [ref=e147]:
+                  - generic [ref=e148]: JavaScript · UTF-8
+                  - generic [ref=e149]: Example solution
+              - complementary [aria-hidden] [ref=e150]:
+                - generic [ref=e151]:
+                  - heading [level=3] [ref=e152]: AI Copilot
+                  - generic [ref=e155]:
+                    - paragraph [ref=e156]: Can you suggest a follow-up about using a Map?
+                    - paragraph [ref=e157]:
+                      - generic [ref=e158]: AI Copilot
+                      - text: Ask how this compares with checking every pair.
+                    - paragraph [ref=e159]: What about edge cases?
+                    - paragraph [ref=e160]:
+                      - generic [ref=e161]: AI Copilot
+                      - text: Ask about duplicate values and an empty array.
+                  - generic [aria-hidden] [ref=e162]: Ask the AI Copilot…
+                - generic [ref=e165]:
+                  - heading [level=3] [ref=e166]: Integrity activity
+                  - paragraph [ref=e172]:
+                    - text: Window lost focus
+                    - generic [ref=e173]: Recorded event
+                  - paragraph [ref=e176]:
+                    - text: Window refocused
+                    - generic [ref=e177]: Returned to the interview
+                  - paragraph [ref=e178]: Observations for review, not a verdict.
+        - generic [ref=e180]:
+          - link "Create Session" [ref=e181] [cursor=pointer]:
+            - /url: /login
+          - link "Join Session" [ref=e184] [cursor=pointer]:
+            - /url: /login
+    - region [ref=e188]:
+      - generic [ref=e189]:
+        - generic [ref=e190]:
+          - paragraph [ref=e191]: Key features
+          - heading "Everything you need. One interview." [level=2] [ref=e192]
+        - generic [ref=e193]:
+          - article [ref=e194]:
+            - heading "Video Interviews" [level=3] [ref=e199]
+            - paragraph [ref=e200]: Face-to-face conversation, beside the code.
+          - article [ref=e201]:
+            - heading "Live Coding" [level=3] [ref=e205]
+            - paragraph [ref=e206]: Candidate-led editing. A read-only mirror.
+          - article [ref=e207]:
+            - heading "Integrity Monitoring" [level=3] [ref=e212]
+            - paragraph [ref=e213]: Focus and fullscreen events, kept in context.
+          - article [ref=e214]:
+            - heading "AI Copilot" [level=3] [ref=e218]
+            - paragraph [ref=e219]: Ask for a follow-up or a technical explanation.
+          - article [ref=e220]:
+            - heading "AI Reports" [level=3] [ref=e224]
+            - paragraph [ref=e225]: Transcripts and assessments to revisit.
+        - group "Illustrative interviewer workspace with static code and fictional participants" [ref=e228]:
+          - generic [ref=e229]:
+            - generic [ref=e230]: CodeLock
+            - generic [ref=e233]:
+              - text: "Session:"
+              - strong [ref=e234]: Full stack developer
+            - generic [ref=e235]: Relay connected
+            - generic [aria-hidden] [ref=e237]:
+              - generic [ref=e238]: Run Code
+              - generic [ref=e241]: Submit Code
+            - generic [aria-hidden] [ref=e244]: End Session
+          - generic [ref=e245]:
+            - complementary [ref=e246]:
+              - generic [ref=e247]:
+                - generic [ref=e248]: SESSION
+                - strong [ref=e249]: Full stack developer
+              - generic [ref=e250]:
+                - heading "Video Call Example" [level=3] [ref=e251]:
+                  - text: Video Call
+                  - generic [ref=e255]: Example
+                - generic [ref=e256]:
+                  - generic [ref=e257]:
+                    - img "Generated fictional interviewer in a home office" [ref=e258]
+                    - generic [ref=e259]: Interviewer
+                  - generic [ref=e264]:
+                    - img "Generated fictional candidate wearing headphones" [ref=e265]
+                    - generic [ref=e266]: Candidate
+                - generic [aria-hidden] [ref=e271]:
+                  - generic [ref=e272]: Mute Mic
+                  - generic [ref=e276]: Camera Off
+              - generic [ref=e280]:
+                - heading "Candidate Info" [level=3] [ref=e281]
+                - generic [ref=e285]:
+                  - generic [ref=e286]:
+                    - term [ref=e287]: Name
+                    - definition [ref=e288]: Sam Chen
+                  - generic [ref=e289]:
+                    - term [ref=e290]: Session
+                    - definition [ref=e291]: Full stack developer
+                  - generic [ref=e292]:
+                    - term [ref=e293]: Code
+                    - definition [ref=e294]: EXAMPLE
+            - generic [ref=e295]:
+              - generic [ref=e296]:
+                - generic [ref=e297]: solution.js
+                - generic [ref=e300]: Read-only
+                - generic [ref=e301]: JavaScript
+              - generic "Example JavaScript solution using a Map to find two numbers that add up to a target" [ref=e302]:
+                - generic [ref=e303]:
+                  - generic [aria-hidden] [ref=e304]: "1"
+                  - code [ref=e305]: "function findPair(numbers, target) {"
+                - generic [ref=e309]:
+                  - generic [aria-hidden] [ref=e310]: "2"
+                  - code [ref=e311]: const seen = new Map();
+                - generic [ref=e314]:
+                  - generic [aria-hidden] [ref=e315]: "3"
+                  - code [ref=e316]: "for (const [i, value] of numbers.entries()) {"
+                - generic [ref=e322]:
+                  - generic [aria-hidden] [ref=e323]: "4"
+                  - code [ref=e324]: const complement = target - value;
+                - generic [ref=e325]:
+                  - generic [aria-hidden] [ref=e326]: "5"
+                  - code [ref=e327]: "if (seen.has(complement)) {"
+                - generic [ref=e331]:
+                  - generic [aria-hidden] [ref=e332]: "6"
+                  - code [ref=e333]: return [seen.get(complement), i];
+                - generic [ref=e335]:
+                  - generic [aria-hidden] [ref=e336]: "7"
+                  - code [ref=e337]: "}"
+                - generic [ref=e339]:
+                  - generic [aria-hidden] [ref=e340]: "8"
+                  - code [ref=e341]
+                - generic [ref=e342]:
+                  - generic [aria-hidden] [ref=e343]: "9"
+                  - code [ref=e344]: seen.set(value, i);
+                - generic [ref=e346]:
+                  - generic [aria-hidden] [ref=e347]: "10"
+                  - code [ref=e348]: "}"
+                - generic [ref=e350]:
+                  - generic [aria-hidden] [ref=e351]: "11"
+                  - code [ref=e352]
+                - generic [ref=e353]:
+                  - generic [aria-hidden] [ref=e354]: "12"
+                  - code [ref=e355]: return [];
+                - generic [ref=e357]:
+                  - generic [aria-hidden] [ref=e358]: "13"
+                  - code [ref=e359]: "}"
+              - generic [ref=e362]:
+                - generic [ref=e363]: JavaScript · UTF-8
+                - generic [ref=e364]: Example solution
+              - generic [aria-hidden] [ref=e365]:
+                - heading [level=3] [ref=e366]:
+                  - text: Console
+                  - generic [ref=e369]: Problem
+                - paragraph [ref=e370]: Runtime output will appear here…
+            - complementary [ref=e371]:
+              - generic [ref=e372]:
+                - heading "AI Copilot" [level=3] [ref=e373]
+                - generic [ref=e376]:
+                  - paragraph [ref=e377]: Can you suggest a follow-up about using a Map?
+                  - paragraph [ref=e378]:
+                    - generic [ref=e379]: AI Copilot
+                    - text: Ask how this compares with checking every pair.
+                  - paragraph [ref=e380]: What about edge cases?
+                  - paragraph [ref=e381]:
+                    - generic [ref=e382]: AI Copilot
+                    - text: Ask about duplicate values and an empty array.
+                - generic [aria-hidden] [ref=e383]: Ask the AI Copilot…
+              - generic [ref=e386]:
+                - heading "Integrity activity" [level=3] [ref=e387]
+                - paragraph [ref=e393]:
+                  - text: Window lost focus
+                  - generic [ref=e394]: Recorded event
+                - paragraph [ref=e397]:
+                  - text: Window refocused
+                  - generic [ref=e398]: Returned to the interview
+                - paragraph [ref=e399]: Observations for review, not a verdict.
+        - paragraph [ref=e400]: Illustrative interviewer view. User-initiated Copilot and recorded integrity events.
+    - region [ref=e401]:
+      - generic [ref=e402]:
+        - generic [ref=e403]:
+          - paragraph [ref=e404]: How it works
+          - heading "From setup to insight." [level=2] [ref=e405]
+          - paragraph [ref=e406]: A complete interview flow in four simple steps.
+        - list [ref=e407]:
+          - listitem [ref=e408]:
+            - heading "01 Create Session" [level=3] [ref=e409]:
+              - generic [ref=e410]: "01"
+              - text: Create Session
+            - generic [ref=e411]:
+              - generic [ref=e412]:
+                - generic [ref=e413]: CodeLock
+                - generic [ref=e416]: Concept preview
+              - generic [ref=e417]:
+                - paragraph [ref=e418]: Role
+                - generic [ref=e419]: Full stack developer
+                - paragraph [ref=e422]: Job Description
+                - generic [ref=e423]: A brief outline of the role and interview context.
+                - generic [aria-hidden] [ref=e424]: Create Session
+          - listitem [ref=e430]:
+            - heading "02 Get Ready" [level=3] [ref=e431]:
+              - generic [ref=e432]: "02"
+              - text: Get Ready
+            - generic [ref=e433]:
+              - img "Illustrative captured reference photo of a fictional candidate" [ref=e434]
+              - generic [ref=e435]:
+                - paragraph [ref=e443]:
+                  - text: Camera
+                  - generic [ref=e444]: ready
+                - paragraph [ref=e452]:
+                  - text: Microphone
+                  - generic [ref=e453]: ready
+                - paragraph [ref=e461]:
+                  - text: Fullscreen
+                  - generic [ref=e462]: supported
+                - paragraph [ref=e470]:
+                  - text: Photo
+                  - generic [ref=e471]: captured
+          - listitem [ref=e475]:
+            - heading "03 Interview Live" [level=3] [ref=e476]:
+              - generic [ref=e477]: "03"
+              - text: Interview Live
+            - generic [ref=e478]:
+              - generic [ref=e479]:
+                - generic [ref=e480]: CodeLock
+                - generic [ref=e483]: Connected
+              - generic [ref=e484]:
+                - generic [ref=e485]:
+                  - img "Generated fictional interviewer in a home office" [ref=e486]
+                  - generic [ref=e487]: Interviewer
+                - generic [ref=e492]:
+                  - img "Generated fictional candidate wearing headphones" [ref=e493]
+                  - generic [ref=e494]: Candidate
+          - listitem [ref=e511]:
+            - heading "04 Review the Report" [level=3] [ref=e512]:
+              - generic [ref=e513]: "04"
+              - text: Review the Report
+            - generic [ref=e514]:
+              - generic [ref=e515]:
+                - generic [ref=e516]: CodeLock
+                - generic [ref=e519]: Interview report
+              - generic [ref=e523]:
+                - heading "Full stack developer" [level=4] [ref=e524]
+                - paragraph [ref=e525]: Example completed session
+              - generic [ref=e530]:
+                - heading "Activity timeline" [level=4] [ref=e531]
+                - paragraph [ref=e532]: Recorded session events
+              - generic [ref=e538]:
+                - heading "Submitted code" [level=4] [ref=e539]
+                - paragraph [ref=e540]: The final solution
+              - generic [ref=e546]:
+                - heading "AI assessment" [level=4] [ref=e547]
+                - paragraph [ref=e548]: Post-interview processing
+              - generic [ref=e555]:
+                - heading "Integrity summary" [level=4] [ref=e556]
+                - paragraph [ref=e557]: Signals with context
+        - paragraph [ref=e560]: One session. One workflow. One final report.
+        - paragraph [ref=e561]: Illustrative examples. Role/job-description fields show a proposed concept; current session creation uses a title. Reference photos are captured, not automatically identity-verified.
+    - region [ref=e562]:
+      - generic [ref=e564]:
+        - generic [ref=e565]:
+          - paragraph [ref=e566]: Two perspectives
+          - heading "One interview. Two perspectives." [level=2] [ref=e567]
+          - paragraph [ref=e568]: Same code. Real-time. A complete view for both sides.
+        - group "Illustrative candidate workspace with static code and fictional participants" [ref=e570]:
+          - generic [ref=e571]:
+            - generic [ref=e572]: CodeLock
+            - generic [ref=e575]:
+              - text: "Session:"
+              - strong [ref=e576]: Full stack developer
+            - generic [ref=e577]: Relay connected
+            - generic [aria-hidden] [ref=e579]:
+              - generic [ref=e580]: Run Code
+              - generic [ref=e583]: Submit Code
+            - generic [aria-hidden] [ref=e586]: End Session
+          - generic [ref=e587]:
+            - complementary [ref=e588]:
+              - generic [ref=e589]:
+                - generic [ref=e590]: SESSION
+                - strong [ref=e591]: Full stack developer
+              - generic [ref=e592]:
+                - heading "Video Call Example" [level=3] [ref=e593]:
+                  - text: Video Call
+                  - generic [ref=e597]: Example
+                - generic [ref=e598]:
+                  - generic [ref=e599]:
+                    - img "Generated fictional interviewer in a home office" [ref=e600]
+                    - generic [ref=e601]: Interviewer
+                  - generic [ref=e606]:
+                    - img "Generated fictional candidate wearing headphones" [ref=e607]
+                    - generic [ref=e608]: Candidate
+                - generic [aria-hidden] [ref=e613]:
+                  - generic [ref=e614]: Mute Mic
+                  - generic [ref=e618]: Camera Off
+              - generic [ref=e622]:
+                - heading "Session Details" [level=3] [ref=e623]
+                - generic [ref=e627]:
+                  - generic [ref=e628]:
+                    - term [ref=e629]: Name
+                    - definition [ref=e630]: Sam Chen
+                  - generic [ref=e631]:
+                    - term [ref=e632]: Session
+                    - definition [ref=e633]: Full stack developer
+                  - generic [ref=e634]:
+                    - term [ref=e635]: Code
+                    - definition [ref=e636]: EXAMPLE
+            - generic [ref=e637]:
+              - generic [ref=e638]:
+                - generic [ref=e639]: solution.js
+                - generic [aria-hidden] [ref=e642]: Read-only
+                - generic [ref=e643]: JavaScript
+              - generic "Example JavaScript solution using a Map to find two numbers that add up to a target" [ref=e644]:
+                - generic [ref=e645]:
+                  - generic [aria-hidden] [ref=e646]: "1"
+                  - code [ref=e647]: "function findPair(numbers, target) {"
+                - generic [ref=e651]:
+                  - generic [aria-hidden] [ref=e652]: "2"
+                  - code [ref=e653]: const seen = new Map();
+                - generic [ref=e656]:
+                  - generic [aria-hidden] [ref=e657]: "3"
+                  - code [ref=e658]: "for (const [i, value] of numbers.entries()) {"
+                - generic [ref=e664]:
+                  - generic [aria-hidden] [ref=e665]: "4"
+                  - code [ref=e666]: const complement = target - value;
+                - generic [ref=e667]:
+                  - generic [aria-hidden] [ref=e668]: "5"
+                  - code [ref=e669]: "if (seen.has(complement)) {"
+                - generic [ref=e673]:
+                  - generic [aria-hidden] [ref=e674]: "6"
+                  - code [ref=e675]: return [seen.get(complement), i];
+                - generic [ref=e677]:
+                  - generic [aria-hidden] [ref=e678]: "7"
+                  - code [ref=e679]: "}"
+                - generic [ref=e681]:
+                  - generic [aria-hidden] [ref=e682]: "8"
+                  - code [ref=e683]
+                - generic [ref=e684]:
+                  - generic [aria-hidden] [ref=e685]: "9"
+                  - code [ref=e686]: seen.set(value, i);
+                - generic [ref=e688]:
+                  - generic [aria-hidden] [ref=e689]: "10"
+                  - code [ref=e690]: "}"
+                - generic [ref=e692]:
+                  - generic [aria-hidden] [ref=e693]: "11"
+                  - code [ref=e694]
+                - generic [ref=e695]:
+                  - generic [aria-hidden] [ref=e696]: "12"
+                  - code [ref=e697]: return [];
+                - generic [ref=e699]:
+                  - generic [aria-hidden] [ref=e700]: "13"
+                  - code [ref=e701]: "}"
+              - generic [ref=e704]:
+                - generic [ref=e705]: JavaScript · UTF-8
+                - generic [ref=e706]: Example solution
+              - generic [ref=e707]:
+                - heading "Console Problem" [level=3] [ref=e708]:
+                  - text: Console
+                  - generic [ref=e711]: Problem
+                - paragraph [ref=e712]: Runtime output will appear here…
+            - complementary [aria-hidden] [ref=e713]:
+              - generic [ref=e714]:
+                - heading [level=3] [ref=e715]: AI Copilot
+                - generic [ref=e718]:
+                  - paragraph [ref=e719]: Can you suggest a follow-up about using a Map?
+                  - paragraph [ref=e720]:
+                    - generic [ref=e721]: AI Copilot
+                    - text: Ask how this compares with checking every pair.
+                  - paragraph [ref=e722]: What about edge cases?
+                  - paragraph [ref=e723]:
+                    - generic [ref=e724]: AI Copilot
+                    - text: Ask about duplicate values and an empty array.
+                - generic [aria-hidden] [ref=e725]: Ask the AI Copilot…
+              - generic [ref=e728]:
+                - heading [level=3] [ref=e729]: Integrity activity
+                - paragraph [ref=e735]:
+                  - text: Window lost focus
+                  - generic [ref=e736]: Recorded event
+                - paragraph [ref=e739]:
+                  - text: Window refocused
+                  - generic [ref=e740]: Returned to the interview
+                - paragraph [ref=e741]: Observations for review, not a verdict.
+        - group "Workspace perspective" [ref=e742]:
+          - button "Candidate view" [pressed] [ref=e743] [cursor=pointer]
+          - button "Interviewer view" [ref=e747] [cursor=pointer]
+        - paragraph [ref=e751]: Illustrative workspaces. Same example code. Generated portraits. No live connection.
+    - region [ref=e752]:
+      - generic [ref=e753]:
+        - heading "Why CodeLock? A unified interview workflow." [level=2] [ref=e754]
+        - generic [ref=e755]:
+          - generic [ref=e756]:
+            - heading "Traditional Workflow" [level=3] [ref=e757]
+            - generic [ref=e758]:
+              - generic [ref=e759]: Video Call
+              - generic [ref=e764]: Coding Platform
+              - generic [ref=e768]: Manual Monitoring
+              - generic [ref=e773]: Manual Report
+          - generic [ref=e790]:
+            - heading "CodeLock" [level=3] [ref=e791]
+            - generic [ref=e795]:
+              - generic [ref=e796]: Video
+              - generic [ref=e801]: Code
+              - generic [ref=e805]: Monitor
+              - generic [ref=e810]: Report
+            - heading "One session record" [level=4] [ref=e820]
+            - paragraph [ref=e823]: One session. One code.One dashboard. One report.
+    - region [ref=e824]:
+      - generic [ref=e825]:
+        - generic [ref=e836]:
+          - generic [ref=e837]: CodeLock
+          - paragraph [ref=e840]: Ready to see the difference?
+          - heading "Better interviews start with CodeLock." [level=2] [ref=e841]: Better interviewsstart with CodeLock.
+          - paragraph [ref=e842]: One workspace. From first line to final report.
+          - generic [ref=e843]:
+            - link "Create Session" [ref=e844] [cursor=pointer]:
+              - /url: /login
+            - link "Join Session" [ref=e847] [cursor=pointer]:
+              - /url: /login
+        - generic [ref=e851]:
+          - link "CodeLock home" [ref=e852] [cursor=pointer]:
+            - /url: /
+            - generic [ref=e853]: CodeLock
+          - navigation "Footer navigation" [ref=e856]:
+            - link "Features" [ref=e857] [cursor=pointer]:
+              - /url: "#features"
+            - link "How it works" [ref=e858] [cursor=pointer]:
+              - /url: "#how-it-works"
+            - link "Sign in" [ref=e859] [cursor=pointer]:
+              - /url: /login

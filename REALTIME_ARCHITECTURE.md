@@ -476,6 +476,16 @@ Firebase is deliberately separate from the primary relay. Candidates back up ver
 
 ## Architecture Diagram
 
+### Live problem statements
+
+- MySQL's existing session `problemStatement` is the sole source of truth. Firebase is not involved.
+- `GET /api/sessions/{code}/problem` returns `{problemStatement, revision, status}` to the owning interviewer or assigned candidate, including completed-session history.
+- `PUT /api/sessions/{code}/problem` accepts `{problemStatement, revision}`. Only the owning interviewer of an ACTIVE, unexpired session may save. Text is limited to 10,000 characters; empty text is allowed.
+- Revision uses the existing JPA session `@Version`; no schema migration or new environment variable is required. Other session changes can also invalidate an edit. A stale/concurrent save returns HTTP 409, preserving the draft for review rather than silently retrying it.
+- After REST persistence succeeds, the interviewer announces `problem_updated`. The relay ignores browser content, rereads the saved problem from Spring using the authenticated owner's JWT, and broadcasts a server-authored message only to that session. Restart the relay and Spring after updating their code.
+- Both pages reread on notifications and presence/reconnect, and every 15 seconds to recover missed announcements (including a browser closing immediately after a save). Reads are serialized, older revisions cannot replace newer ones, and listeners/timers/requests are cleaned up on leaving the page. Direct REST saves without a browser announcement are recovered by this reread.
+- The candidate's Problem tab is always read-only. Problem synchronization does not change candidate-authoritative Monaco code messages.
+
 ```mermaid
 flowchart LR
   C["Candidate Browser"] -->|"REST: auth, session lookup, logs, code submit"| API["Spring Boot REST API"]

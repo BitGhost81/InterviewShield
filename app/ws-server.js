@@ -1,11 +1,14 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { createServer as createHttpServer } from 'node:http';
 import { createServer as createHttpsServer } from 'node:https';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer, WebSocket } from 'ws';
 
 const PORT = Number(process.env.REALTIME_PORT || 1234);
+const HOST = process.env.REALTIME_HOST || '0.0.0.0';
+const TLS_ENABLED = process.env.REALTIME_TLS_ENABLED !== 'false';
 const API_BASE_URL = process.env.API_BASE_URL || 'http://localhost:8081/api';
 const JWT_SECRET = process.env.JWT_SECRET;
 if (!JWT_SECRET || !JWT_SECRET.trim() || Buffer.byteLength(JWT_SECRET, 'utf8') < 32) {
@@ -35,6 +38,17 @@ const ERROR = 'error';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 function getCertFiles() {
+  const configuredCert = process.env.REALTIME_TLS_CERT_PATH;
+  const configuredKey = process.env.REALTIME_TLS_KEY_PATH;
+  if (configuredCert || configuredKey) {
+    if (!configuredCert || !configuredKey) {
+      throw new Error('REALTIME_TLS_CERT_PATH and REALTIME_TLS_KEY_PATH must be set together');
+    }
+    return {
+      key: readFileSync(resolve(configuredKey)),
+      cert: readFileSync(resolve(configuredCert)),
+    };
+  }
   const dir = __dirname;
   if (existsSync(resolve(dir, 'cert.pem')) && existsSync(resolve(dir, 'key.pem'))) {
     return {
@@ -55,12 +69,13 @@ function getCertFiles() {
 }
 
 const rooms = new Map();
-const httpsServer = createHttpsServer(getCertFiles());
+const realtimeServer = TLS_ENABLED ? createHttpsServer(getCertFiles()) : createHttpServer();
 
-const wss = new WebSocketServer({ server: httpsServer });
+const wss = new WebSocketServer({ server: realtimeServer });
 
-httpsServer.listen(PORT, '0.0.0.0', () => {
-  console.log(`Secure realtime WebSocket server running on port ${PORT} (wss://0.0.0.0:${PORT})`);
+realtimeServer.listen(PORT, HOST, () => {
+  const scheme = TLS_ENABLED ? 'wss' : 'ws';
+  console.log(`Realtime WebSocket server running on port ${PORT} (${scheme}://${HOST}:${PORT})`);
 });
 
 wss.on('connection', (socket) => {
@@ -118,6 +133,31 @@ wss.on('connection', (socket) => {
 
       removeSocket(socket);
       closeSocket(socket, 1000, 'Left session');
+      return;
+    }
+
+    if (message.type === 'problem_updated') {
+      if (socket.context.role !== 'interviewer') {
+        sendError(socket, 'unauthorized', 'Only the owner may announce problem updates.');
+        return;
+      }
+      const context = socket.context;
+      try {
+        const response = await fetch(`${API_BASE_URL}/sessions/${encodeURIComponent(context.sessionCode)}/problem`, {
+          headers: { Authorization: `Bearer ${context.token}` },
+          signal: AbortSignal.timeout(5000),
+        });
+        if (!response.ok) throw new Error('Problem unavailable');
+        const problem = await response.json();
+        if (problem.status !== 'ACTIVE' || socket.context !== context) return;
+        const room = rooms.get(context.sessionCode);
+        for (const peer of [room?.candidate, room?.interviewer]) {
+          send(peer, { type: 'problem_updated', sessionCode: context.sessionCode,
+            senderRole: 'server', senderId: 'server', payload: problem });
+        }
+      } catch {
+        sendError(socket, 'problem_unavailable', 'Saved problem could not be announced. It will be reread automatically.');
+      }
       return;
     }
 

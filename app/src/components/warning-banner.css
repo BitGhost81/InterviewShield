@@ -1,0 +1,3 @@
+.dismissible-warning { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dismissible-warning button { flex-shrink: 0; min-width: 28px; min-height: 28px; border-radius: 6px; color: inherit; font-size: 20px; line-height: 1; }
+.dismissible-warning button:hover { background: #ffffff18; }

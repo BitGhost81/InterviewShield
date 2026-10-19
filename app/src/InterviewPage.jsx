@@ -10,6 +10,9 @@ import { MESSAGE_TYPES } from './realtime/messages';
 import { useWebRTCCall } from './hooks/useWebRTCCall';
 import { ConnectionStatus } from './components/ConnectionStatus';
 import { VideoCallPanel } from './components/VideoCallPanel';
+import { DismissibleWarning } from './components/DismissibleWarning';
+import './candidate-workspace.css';
+import { useSessionProblem } from './hooks/useSessionProblem';
 
 const API = import.meta.env.VITE_API_URL || '/api';
 
@@ -22,8 +25,9 @@ export default function InterviewPage() {
     
     const candidateId = parseInt(localStorage.getItem('userId'));
     const token = localStorage.getItem('token');
+    const problemState = useSessionProblem(sessionCode, token, Boolean(session));
     const [output, setOutput] = useState('');
-    const [showConsole, setShowConsole] = useState(false);
+    const [showConsole, setShowConsole] = useState(true);
     const initialFullscreen = typeof document !== 'undefined' ? Boolean(document.fullscreenElement) : false;
     const [isFullscreenLocked, setIsFullscreenLocked] = useState(initialFullscreen);
     const [focusWarning, setFocusWarning] = useState(null);
@@ -65,6 +69,7 @@ export default function InterviewPage() {
         role: 'candidate',
         token,
         onMessage: (message) => {
+            if ([MESSAGE_TYPES.PROBLEM_UPDATED, MESSAGE_TYPES.PRESENCE].includes(message.type)) problemState.refresh();
             if (message.type === MESSAGE_TYPES.ERROR && message.payload?.code === 'session_ended') {
                 setSession((prev) => ({ ...(prev || {}), status: 'ENDED' }));
                 setSessionError('This interview session has ended.');
@@ -480,135 +485,122 @@ export default function InterviewPage() {
     }
 
     return (
-        <div className="h-screen flex flex-col text-white overflow-hidden relative">
-            {/* Top Bar */}
-            <header className="px-5 py-3 border-b border-white/10 glass-subtle flex-shrink-0 z-20">
-                <div className="flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-6">
-                        <Link to="/" className="inline-flex items-center gap-2.5 group">
-                            <span className="grid place-items-center w-7 h-7 rounded-lg bg-gradient-to-br from-mint via-cyan to-violet shadow-[0_0_12px_rgba(76,229,232,0.35)]">
-                                <svg className="w-3.5 h-3.5" viewBox="0 0 20 22" fill="none">
-                                    <path d="M10 1 18.5 4.7v5.7c0 4.7-3.6 8.6-8.5 10C5.1 19 1.5 15.1 1.5 10.4V4.7L10 1Z" stroke="#071014" strokeWidth="1.5" />
-                                    <path d="m5.7 10.6 2.7 2.7 5.8-6" stroke="#071014" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
-                            </span>
-                            <span className="font-display font-bold text-base tracking-tight hidden sm:inline">CodeLock</span>
-                        </Link>
-
-                        <div className="flex items-center gap-3 text-xs">
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-white/70">
-                                <span className="text-white/40">Session:</span>
-                                <span className="font-mono text-cyan font-bold tracking-wider">{sessionCode}</span>
-                            </span>
-
-                            <ConnectionStatus realtimeStatus={realtimeStatus} presence={presence} />
-
-                            {tabSwitches > 0 && (
-                                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber/15 border border-amber/30 text-amber text-[11px] font-semibold animate-pulse">
-                                    ⚠️ {tabSwitches} window focus loss{tabSwitches > 1 ? 'es' : ''}
-                                </span>
-                            )}
-                        </div>
-                    </div>
-
-                    <div className="flex items-center gap-2.5">
-                        <button
-                            onClick={runCode}
-                            className="button-ghost px-3.5 py-1.5 text-xs font-semibold"
-                        >
-                            ▶ Run Code
-                        </button>
-                        <button
-                            onClick={submitCode}
-                            className="button-primary px-4 py-1.5 text-xs font-semibold"
-                        >
-                            Submit Code ↗
-                        </button>
-                    </div>
+        <div className="candidate-workspace">
+            <a className="candidate-skip" href="#candidate-editor">Skip to code editor</a>
+            <header className="candidate-header">
+                <Link to="/" className="candidate-brand">
+                    <span className="candidate-brand-mark">
+                        <svg width="23" height="25" viewBox="0 0 20 22" fill="none" aria-hidden="true">
+                            <path d="M10 1 18.5 4.7v5.7c0 4.7-3.6 8.6-8.5 10C5.1 19 1.5 15.1 1.5 10.4V4.7L10 1Z" stroke="currentColor" strokeWidth="1.5" />
+                            <path d="m5.7 10.6 2.7 2.7 5.8-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                    </span>
+                    <span>CodeLock</span>
+                </Link>
+                <div className="candidate-session-pill">
+                    <span>Session:</span>
+                    <strong title={session?.title}>{session?.title || sessionCode}</strong>
+                </div>
+                <div className="candidate-connection" aria-label="Relay and participant connection status">
+                    <ConnectionStatus realtimeStatus={realtimeStatus} presence={presence} />
+                </div>
+                <span className="candidate-role">Candidate workspace</span>
+                <div className="candidate-actions">
+                    <button onClick={runCode} className="candidate-button"><span aria-hidden="true">▷</span> Run Code</button>
+                    <button onClick={submitCode} className="candidate-button candidate-button-primary">
+                        Submit Code <span aria-hidden="true">↗</span>
+                    </button>
                 </div>
             </header>
 
-            {/* Workspace */}
             {(firebase.error || firebaseWarning) && (
-                <div role="status" className="px-5 py-2 text-xs text-amber bg-amber/10">
-                    {firebase.error || firebaseWarning}
-                </div>
+                <DismissibleWarning key={firebase.error || firebaseWarning}>{firebase.error || firebaseWarning}</DismissibleWarning>
             )}
-            <div className="flex flex-1 overflow-hidden p-3 gap-3 min-h-0">
-                {/* Left Column: Problem & Video */}
-                <div className="w-80 flex flex-col gap-3 overflow-y-auto flex-shrink-0">
-                    <div className="glass rounded-2xl p-5 shadow-lg flex-shrink-0">
-                        <div className="text-mint text-[10px] font-bold uppercase tracking-widest mb-1.5">Session</div>
-                        <h2 className="font-display font-bold text-lg text-white mb-2.5 leading-snug">
-                            {session?.title || 'Loading problem...'}
-                        </h2>
-                        <p className="text-white/75 text-xs leading-relaxed whitespace-pre-wrap">
-                            {session?.problemStatement || 'Your interviewer will provide the question during the interview.'}
-                        </p>
-                    </div>
+            {tabSwitches > 0 && (
+                <DismissibleWarning key={tabSwitches}>
+                    ⚠️ {tabSwitches} window focus loss{tabSwitches > 1 ? 'es' : ''}
+                </DismissibleWarning>
+            )}
 
-                    <div className="flex-shrink-0">
-                        <VideoCallPanel {...call} />
-                    </div>
+            <main className="candidate-layout">
+                <aside className="candidate-sidebar" aria-label="Interview session and video">
+                    <VideoCallPanel {...call} variant="candidate" remoteLabel="Interviewer" />
+                    <section className="candidate-panel candidate-details" aria-labelledby="candidate-details-title">
+                        <h2 id="candidate-details-title"><span aria-hidden="true">▣</span> Session Details</h2>
+                        <dl>
+                            <div><dt>Title</dt><dd>{session?.title || 'Loading problem...'}</dd></div>
+                            <div><dt>Role</dt><dd>Candidate</dd></div>
+                            <div><dt>Session Code</dt><dd className="candidate-code">{sessionCode}</dd></div>
+                        </dl>
+                    </section>
+                </aside>
+
+                <div className="candidate-coding">
+                    <section className="candidate-panel candidate-editor" aria-label="JavaScript code editor">
+                        <div className="candidate-editor-bar">
+                            <h2>
+                                <svg width="20" height="22" viewBox="0 0 20 22" fill="none" aria-hidden="true">
+                                    <path d="M3 1h9l5 5v15H3V1Z M12 1v6h5 M6 11h8 M6 15h6" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+                                </svg>
+                                solution.js
+                            </h2>
+                            <span className="candidate-language">JavaScript</span>
+                        </div>
+                        <div id="candidate-editor" className="candidate-monaco" tabIndex={-1}>
+                            <Editor
+                                height="100%"
+                                defaultLanguage="javascript"
+                                defaultValue="// Write your solution here\n\n"
+                                beforeMount={monaco => monaco.editor.defineTheme('codelock-candidate', {
+                                    base: 'vs-dark',
+                                    inherit: true,
+                                    rules: [],
+                                    colors: {
+                                        'editor.background': '#061426',
+                                        'editorLineNumber.foreground': '#8d9fbb',
+                                        'editor.lineHighlightBackground': '#0a1d34',
+                                        'editorCursor.foreground': '#00d9ff',
+                                    },
+                                })}
+                                theme="codelock-candidate"
+                                onMount={handleEditorMount}
+                                options={{
+                                    fontSize: 16,
+                                    fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
+                                    minimap: { enabled: false },
+                                    lineNumbers: 'on',
+                                    automaticLayout: true,
+                                    smoothScrolling: true,
+                                    cursorBlinking: 'smooth',
+                                    padding: { top: 16, bottom: 16 },
+                                }}
+                            />
+                        </div>
+                    </section>
+
+                    <section className="candidate-panel candidate-output" aria-label="Console and interview problem">
+                        <div className="candidate-output-tabs" aria-label="Workspace information">
+                            <button id="candidate-console-button" aria-pressed={showConsole} aria-controls="candidate-console" onClick={() => setShowConsole(true)}>
+                                <span aria-hidden="true">›_</span> Console
+                            </button>
+                            <button id="candidate-problem-button" aria-pressed={!showConsole} aria-controls="candidate-problem" onClick={() => setShowConsole(false)}>
+                                <span aria-hidden="true">▤</span> Problem
+                            </button>
+                        </div>
+                        <div id="candidate-console" hidden={!showConsole} className="candidate-output-body" aria-labelledby="candidate-console-button">
+                            <pre aria-live="polite">{output || 'Runtime output will appear here…'}</pre>
+                        </div>
+                        <div id="candidate-problem" hidden={showConsole} className="candidate-output-body candidate-problem" aria-labelledby="candidate-problem-button">
+                            <p>{(problemState.problem?.problemStatement ?? session?.problemStatement) || 'Your interviewer will provide the question during the interview.'}</p>
+                            {problemState.error && <p role="status">{problemState.error}</p>}
+                        </div>
+                    </section>
                 </div>
-
-                {/* Right Column: Monaco Editor & Console */}
-                <div className="flex-1 flex flex-col min-h-0 glass rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
-                    {/* Editor Tab Header */}
-                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-white/5 flex-shrink-0">
-                        <div className="inline-flex items-center gap-2 text-xs text-white/80 font-mono">
-                            <span className="w-2 h-2 rounded-[2px] bg-violet" />
-                            <span>solution.js</span>
-                        </div>
-                        <div className="inline-flex items-center gap-1.5 text-[11px] text-mint">
-                            <span className="w-1.5 h-1.5 rounded-full bg-mint shadow-[0_0_6px_#4ce5e8]" />
-                            <span>Live sync</span>
-                        </div>
-                    </div>
-
-                    {/* Monaco Editor Container */}
-                    <div className="flex-1 min-h-0 bg-[#020610]/70">
-                        <Editor
-                            height="100%"
-                            defaultLanguage="javascript"
-                            defaultValue="// Write your solution here\n\n"
-                            theme="vs-dark"
-                            onMount={handleEditorMount}
-                            options={{
-                                fontSize: 13,
-                                fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
-                                minimap: { enabled: false },
-                                lineNumbers: 'on',
-                                automaticLayout: true,
-                                smoothScrolling: true,
-                                cursorBlinking: 'smooth',
-                            }}
-                        />
-                    </div>
-
-                    {/* Console Output Drawer */}
-                    {showConsole && (
-                        <div className="h-44 bg-[#01091a]/95 border-t border-white/15 p-3.5 font-mono text-xs flex flex-col flex-shrink-0">
-                            <div className="flex items-center justify-between mb-2 flex-shrink-0 pb-1.5 border-b border-white/10">
-                                <span className="text-white/60 font-semibold uppercase tracking-wider text-[10px]">Console Output</span>
-                                <button
-                                    onClick={() => setShowConsole(false)}
-                                    className="text-white/40 hover:text-white text-xs px-2 py-0.5 rounded hover:bg-white/5 transition-colors"
-                                >
-                                    ✕ Close
-                                </button>
-                            </div>
-                            <pre className="text-mint overflow-auto flex-1 whitespace-pre-wrap leading-relaxed">
-                                {output || '// No output yet'}
-                            </pre>
-                        </div>
-                    )}
-                </div>
-            </div>
+            </main>
 
             {/* Focus / Tab Return Warning Toast */}
             {focusWarning && (
-                <div className="absolute top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-amber/20 border border-amber/40 text-amber text-xs font-semibold shadow-xl backdrop-blur-md animate-bounce flex items-center gap-2">
+                <div role="status" className="absolute top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-amber/20 border border-amber/40 text-amber text-xs font-semibold shadow-xl backdrop-blur-md animate-bounce flex items-center gap-2">
                     <span>⚠️</span>
                     <span>{focusWarning}</span>
                 </div>
@@ -616,7 +608,7 @@ export default function InterviewPage() {
 
             {/* Submit Code Status Toast */}
             {submitNotification && (
-                <div className={`absolute top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-xl backdrop-blur-md flex items-center gap-2 animate-fade-in ${
+                <div role="status" className={`absolute top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-xl backdrop-blur-md flex items-center gap-2 animate-fade-in ${
                     submitNotification.type === 'success'
                         ? 'bg-mint/20 border-mint/40 text-mint shadow-[0_0_20px_rgba(76,229,232,0.2)]'
                         : 'bg-red-500/20 border-red-500/40 text-red-300'

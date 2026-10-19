@@ -23,6 +23,15 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
     properties = "JWT_SECRET=test-only-secret-with-at-least-32-bytes")
 @Import({SecurityConfig.class, JwtFilter.class, JwtUtil.class})
 class Phase1AHttpTests {
+    @Test
+    void problemEndpointRejectsCandidateAndAnonymousWrites() throws Exception {
+        mvc.perform(put("/api/sessions/ABC123/problem").header("Authorization", bearer("candidate", "CANDIDATE"))
+            .contentType(MediaType.APPLICATION_JSON).content("{\"problemStatement\":\"forged\",\"revision\":0}"))
+            .andExpect(status().isForbidden());
+        mvc.perform(put("/api/sessions/ABC123/problem").contentType(MediaType.APPLICATION_JSON).content("{}"))
+            .andExpect(status().is4xxClientError());
+        verifyNoInteractions(sessions);
+    }
     @Autowired MockMvc mvc;
     @Autowired JwtUtil jwt;
     @MockBean SessionService sessions;

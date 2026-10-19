@@ -22,6 +22,51 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 class Phase1AAuthorizationTests {
+    @Test
+    void problemUpdatesRequireActiveOwnerAndCurrentRevision() {
+        session.setCandidateId(2L);
+        var update = new SessionService.ProblemUpdate("Updated problem", 0L);
+        rejected(HttpStatus.FORBIDDEN, () -> sessionService.updateProblem("ABC123", "candidate", update));
+        rejected(HttpStatus.FORBIDDEN, () -> sessionService.updateProblem("ABC123", "otherInterviewer", update));
+        rejected(HttpStatus.UNAUTHORIZED, () -> sessionService.updateProblem("ABC123", null, update));
+        rejected(HttpStatus.CONFLICT, () -> sessionService.updateProblem("ABC123", "owner",
+            new SessionService.ProblemUpdate("Stale", 1L)));
+        for (String status : List.of("ENDED", "EXPIRED")) {
+            session.setStatus(status);
+            rejected(HttpStatus.CONFLICT, () -> sessionService.updateProblem("ABC123", "owner", update));
+        }
+        session.setStatus("ACTIVE");
+        session.setCreatedAt(LocalDateTime.now().minusHours(4));
+        rejected(HttpStatus.CONFLICT, () -> sessionService.updateProblem("ABC123", "owner", update));
+        verify(sessions, never()).saveAndFlush(any());
+    }
+
+    @Test
+    void problemPersistsBeforeResponseAndParticipantReadsLatest() {
+        session.setCandidateId(2L);
+        when(sessions.saveAndFlush(session)).thenAnswer(invocation -> {
+            ReflectionTestUtils.setField(session, "version", 1L);
+            return session;
+        });
+        var response = sessionService.updateProblem("ABC123", "owner", new SessionService.ProblemUpdate("New problem", 0L));
+        assertEquals(1L, response.get("revision"));
+        assertEquals("New problem", sessionService.getProblem("ABC123", "candidate").get("problemStatement"));
+        rejected(HttpStatus.FORBIDDEN, () -> sessionService.getProblem("ABC123", "otherCandidate"));
+        rejected(HttpStatus.CONFLICT, () -> sessionService.updateProblem("ABC123", "owner", new SessionService.ProblemUpdate("Stale", 0L)));
+        assertEquals("New problem", session.getProblemStatement());
+        session.setStatus("ENDED");
+        assertEquals("New problem", sessionService.getProblem("ABC123", "owner").get("problemStatement"));
+    }
+
+    @Test
+    void invalidProblemDoesNotPersist() {
+        for (var update : List.of(new SessionService.ProblemUpdate(null, 0L),
+                new SessionService.ProblemUpdate("x".repeat(10001), 0L),
+                new SessionService.ProblemUpdate("x", null))) {
+            rejected(HttpStatus.BAD_REQUEST, () -> sessionService.updateProblem("ABC123", "owner", update));
+        }
+        verify(sessions, never()).saveAndFlush(any());
+    }
     SessionRepository sessions;
     UserRepository users;
     ActivityLogRepository logs;

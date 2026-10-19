@@ -1,0 +1,160 @@
+[    9967ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[   10151ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ https://localhost:5173/login:0
+[   10167ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://localhost:5173/favicon.ico:0
+[   45684ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[  404115ms] [LOG] [vite] server connection lost. Polling for restart... @ https://localhost:5173/@vite/client:864
+[  405134ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  405933ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  407160ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  411203ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  421173ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  421903ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  431549ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  435930ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  447251ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  454123ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  458064ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  469123ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  470110ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  482578ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  484129ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  493725ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  499304ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  504495ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  514120ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  514881ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  524418ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  529128ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  532290ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  535011ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  544126ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  546952ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  547302ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  556958ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  559118ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  562311ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  569024ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  574126ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  577318ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  578446ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  589133ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  590945ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  592333ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  602484ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  604127ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  607350ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  615439ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  619127ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  622362ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  625003ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  634127ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  637382ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  637648ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  649127ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  649330ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  652389ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  659416ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  664125ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  667404ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  669534ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  679134ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  679409ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  682410ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  688517ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  694119ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  697426ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  699152ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  709131ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  711077ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  712439ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  721929ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  724123ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  727453ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  732008ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  739130ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  742472ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  742815ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  754119ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  755643ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  757475ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  765565ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  769119ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  772493ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  773594ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  782488ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  784118ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  787504ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  793878ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  799121ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  802523ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  803742ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  813790ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  814119ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  817531ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  824533ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  829128ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  832557ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  835634ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  844131ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  846928ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  847569ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  857613ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  859120ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  862589ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  869245ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  874133ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/problem:0
+[  877599ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/E6QV47/firebase-token:0
+[  879876ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  899187ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[ 1568066ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[ 1595659ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[ 1600062ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://localhost:5173/favicon.ico:0
+[ 1700854ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ https://localhost:5173/api/sessions/17IUNX/problem:0
+[ 1701027ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 1703047ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 1703673ms] [LOG] [vite] server connection lost. Polling for restart... @ https://localhost:5173/@vite/client:864
+[ 1707070ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 1715091ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 1715847ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/problem:0
+[ 1723111ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 1730848ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/problem:0
+[ 1731129ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 1739153ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 1742406ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[ 1936217ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 1938255ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 1940024ms] [LOG] [vite] server connection lost. Polling for restart... @ https://localhost:5173/@vite/client:864
+[ 1942288ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 1950465ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 1952976ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/problem:0
+[ 1963182ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 1967975ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/problem:0
+[ 1974965ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 1982993ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/problem:0
+[ 1984130ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/firebase-token:0
+[ 1987702ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 1997976ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/problem:0
+[ 1999142ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/firebase-token:0
+[ 2000446ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 2009459ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 2012970ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/problem:0
+[ 2014160ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/firebase-token:0
+[ 2019918ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 2027977ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/problem:0
+[ 2029163ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/firebase-token:0
+[ 2029910ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 2042857ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 2042967ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/problem:0
+[ 2044178ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/firebase-token:0
+[ 2052815ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 2057973ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/problem:0
+[ 2059190ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/firebase-token:0
+[ 2065365ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 2072981ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/problem:0
+[ 2074199ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/17IUNX/firebase-token:0
+[ 2076242ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 2086462ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[ 2089022ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ https://localhost:5173/api/sessions/17IUNX/problem:0
+[ 2090641ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[ 2090699ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ https://localhost:5173/api/sessions/17IUNX/readiness:0
+[ 2090706ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ https://localhost:5173/api/sessions/17IUNX/readiness:0

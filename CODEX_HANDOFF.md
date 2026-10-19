@@ -180,7 +180,7 @@ InterviewSheild/
 
 ### Root / AI Service (`.env`)
 ```ini
-GEMINI_API_KEY=AIzaSy...               # Google Gemini API key
+GEMINI_API_KEY=<google-gemini-api-key> # Google Gemini API key
 GEMINI_MODEL=gemini-2.5-flash          # Model for copilot and structured report
 GEMINI_TRANSCRIBE_MODEL=gemini-3.5-transcribe # Model for audio transcription/diarization
 ```
@@ -211,7 +211,7 @@ VITE_STUN_URL=stun:stun.l.google.com:19302
 ```ini
 REALTIME_PORT=1234
 API_BASE_URL=http://localhost:8081/api
-JWT_SECRET=interviewshield-secret-key-2026-very-long-string
+JWT_SECRET=<random-secret-of-at-least-32-UTF-8-bytes>
 ```
 
 ---

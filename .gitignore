@@ -1,4 +1,9 @@
-app/*.pem
+# Certificates and private keys must be provisioned outside source control.
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
 # Local environment files — never commit these (use .env.example as the template)
 .env
 .env.local

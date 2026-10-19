@@ -1,0 +1,4 @@
+[     350ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[     441ms] [WARNING] You should call navigate() in a React.useEffect(), not when your component is first rendered. @ https://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=824eb8aa:635
+[     442ms] [WARNING] You should call navigate() in a React.useEffect(), not when your component is first rendered. @ https://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=824eb8aa:635
+[     499ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://localhost:5173/favicon.ico:0

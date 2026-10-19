@@ -29,6 +29,18 @@ public class SessionController {
         return ResponseEntity.ok(authorization.join(code, authentication == null ? null : authentication.getName()));
     }
 
+    @GetMapping("/{code}/problem")
+    public ResponseEntity<Map<String, Object>> getProblem(@PathVariable String code, Authentication authentication) {
+        return ResponseEntity.ok(sessionService.getProblem(code, authentication == null ? null : authentication.getName()));
+    }
+
+    @PutMapping("/{code}/problem")
+    public ResponseEntity<Map<String, Object>> updateProblem(@PathVariable String code,
+            @RequestBody SessionService.ProblemUpdate request, Authentication authentication) {
+        return ResponseEntity.ok(sessionService.updateProblem(code,
+            authentication == null ? null : authentication.getName(), request));
+    }
+
     @PostMapping
     public ResponseEntity<Map<String, Object>> createSession(@RequestBody CreateSessionRequest request, Authentication authentication) {
         if (authentication == null || authentication.getName() == null) {
