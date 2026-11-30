@@ -37,6 +37,13 @@ export default defineConfig(({ command }) => ({
         target: process.env.DEV_API_TARGET || 'http://localhost:8081',
         changeOrigin: true,
       },
+      '/realtime': {
+        target: 'wss://localhost:1234',
+        ws: true,
+        changeOrigin: true,
+        // The local relay's mkcert CA may not be trusted by Node's proxy.
+        secure: false,
+      },
     },
   },
 }))

@@ -28,6 +28,10 @@ public class AiCopilotController {
     @Value("${ai.base-url:http://127.0.0.1:8000}")
     private String aiBaseUrl;
 
+    // Optional shared secret, sent when the AI service is reached through a public proxy.
+    @Value("${ai.shared-secret:}")
+    private String aiSharedSecret = "";
+
     @Autowired
     private SessionAuthorizationService authorization;
 
@@ -52,12 +56,12 @@ public class AiCopilotController {
 
         try {
             String body = objectMapper.writeValueAsString(request);
-            HttpRequest aiRequest = HttpRequest.newBuilder()
+            HttpRequest.Builder aiRequestBuilder = HttpRequest.newBuilder()
                 .uri(URI.create(aiBaseUrl.replaceAll("/+$", "") + "/chat"))
                 .timeout(java.time.Duration.ofSeconds(45))
-                .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(body))
-                .build();
+                .header("Content-Type", "application/json");
+            if (aiSharedSecret != null && !aiSharedSecret.isBlank()) aiRequestBuilder.header("X-AI-Key", aiSharedSecret);
+            HttpRequest aiRequest = aiRequestBuilder.POST(HttpRequest.BodyPublishers.ofString(body)).build();
 
             HttpResponse<String> aiResponse = httpClient.send(aiRequest, HttpResponse.BodyHandlers.ofString());
             if (aiResponse.statusCode() < 200 || aiResponse.statusCode() >= 300) {

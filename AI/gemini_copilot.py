@@ -1,4 +1,5 @@
 import os
+import hmac
 import json
 import urllib.request
 import urllib.error
@@ -23,6 +24,15 @@ class GeminiCopilotHandler(BaseHTTPRequestHandler):
             self.send_response(404)
             self.end_headers()
             self.wfile.write(b'{"error": "Not found"}')
+            return
+
+        # When exposed through a public proxy, require the backend's shared secret.
+        shared_secret = os.getenv("AI_SHARED_SECRET", "")
+        if shared_secret and not hmac.compare_digest(
+                self.headers.get("X-AI-Key", "").encode("utf-8"), shared_secret.encode("utf-8")):
+            self.send_response(403)
+            self.end_headers()
+            self.wfile.write(b'{"error": "Forbidden"}')
             return
 
         self.connection.settimeout(30)

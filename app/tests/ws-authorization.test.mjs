@@ -6,6 +6,8 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 import { WebSocket } from 'ws';
+import { createServer as createViteServer } from 'vite';
+import viteConfig from '../vite.config.js';
 
 const secret = 'test-only-secret-with-at-least-32-bytes';
 const appDir = fileURLToPath(new URL('../', import.meta.url));
@@ -21,9 +23,12 @@ async function listen(server) {
     return server.address().port;
 }
 
-async function connect(port) {
+async function connect(port, path = '/') {
     // Local mkcert certificates are not trusted by the Node test process.
-    const ws = new WebSocket(`wss://127.0.0.1:${port}`, { rejectUnauthorized: false });
+    const ws = new WebSocket(`wss://127.0.0.1:${port}${path}`, {
+        rejectUnauthorized: false,
+        origin: 'https://public-demo.example.com',
+    });
     const messages = [];
     ws.on('message', raw => messages.push(JSON.parse(raw)));
     await once(ws, 'open');
@@ -44,7 +49,8 @@ function join(client, jwt, role = 'candidate', sessionCode = 'ABC123') {
     client.ws.send(JSON.stringify({ type: 'join_session', sessionCode, senderRole: role, senderId: '999', payload: { token: jwt } }));
 }
 
-test('relay authorizes identity, isolation, duplicates and reconnects', { timeout: 25000 }, async t => {
+for (const proxied of [false, true]) {
+test(`relay authorizes identity, isolation, duplicates and reconnects (${proxied ? 'Vite reverse proxy' : 'direct'})`, { timeout: 25000 }, async t => {
     let assigned = null;
     const backend = createServer((req, res) => {
         const jwt = req.headers.authorization?.slice(7);
@@ -90,9 +96,51 @@ test('relay authorizes identity, isolation, duplicates and reconnects', { timeou
         child.stderr.on('data', data => { clearTimeout(timer); reject(new Error(data.toString())); });
         child.on('error', reject);
     });
+    let connectionPort = relayPort;
+    let forwardedRequest;
+    if (proxied) {
+        const config = viteConfig({ command: 'serve' });
+        const realtimeProxy = config.server.proxy['/realtime'];
+        const target = new URL(realtimeProxy.target);
+        target.hostname = '127.0.0.1';
+        target.port = String(relayPort);
+        const proxy = await createViteServer({
+            ...config,
+            configFile: false,
+            root: appDir,
+            logLevel: 'silent',
+            server: {
+                ...config.server,
+                host: '127.0.0.1', port: 0, strictPort: true, hmr: false,
+                proxy: {
+                    '/realtime': {
+                        ...realtimeProxy, target: target.href,
+                        configure(server) {
+                            server.on('proxyReqWs', (request, incoming) => {
+                                forwardedRequest = { path: request.path,
+                                    origin: incoming.headers.origin, host: request.getHeader('host') };
+                            });
+                        },
+                    },
+                },
+            },
+        });
+        t.after(() => proxy.close());
+        await proxy.listen();
+        connectionPort = proxy.httpServer.address().port;
+    }
     const clients = [];
     t.after(() => clients.forEach(client => client.ws.terminate()));
-    const open = async () => { const client = await connect(relayPort); clients.push(client); return client; };
+    const open = async () => {
+        const client = await connect(connectionPort, proxied ? '/realtime' : '/');
+        clients.push(client);
+        if (proxied) {
+            assert.equal(forwardedRequest.path, '/realtime');
+            assert.equal(forwardedRequest.origin, 'https://public-demo.example.com');
+            assert.equal(forwardedRequest.host, `127.0.0.1:${relayPort}`);
+        }
+        return client;
+    };
 
     await t.test('invalid signature and expired tokens are rejected', async () => {
         for (const jwt of [token('candidate', 'CANDIDATE', 'different-secret'), token('candidate', 'CANDIDATE', secret, 1)]) {
@@ -157,6 +205,8 @@ test('relay authorizes identity, isolation, duplicates and reconnects', { timeou
         assert.equal((await waitMessage(owner, m => m.type === 'error')).payload.code, 'session_ended');
     });
 });
+
+}
 
 test('relay fails startup without a signing secret', async () => {
     const child = spawn(process.execPath, ['ws-server.js'], { cwd: appDir, windowsHide: true, env: { ...process.env, JWT_SECRET: '' } });

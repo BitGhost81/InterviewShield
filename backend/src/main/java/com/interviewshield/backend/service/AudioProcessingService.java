@@ -35,6 +35,8 @@ public class AudioProcessingService {
     private final ThreadPoolExecutor workers = new ThreadPoolExecutor(2, 2, 0, TimeUnit.SECONDS,
         new SynchronousQueue<>(), runnable -> { Thread thread = new Thread(runnable, "interview-audio"); thread.setDaemon(true); return thread; });
     private final HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
+    // Optional shared secret, sent when the AI service is reached through a public proxy.
+    @Value("${ai.shared-secret:}") private String aiSharedSecret = "";
 
     public AudioProcessingService(SessionRepository sessions, UserRepository users, SessionAuthorizationService authorization,
             PlatformTransactionManager transactionManager, ObjectMapper mapper,
@@ -152,9 +154,10 @@ public class AudioProcessingService {
         String payload = mapper.writeValueAsString(Map.of("audio_base64", Base64.getEncoder().encodeToString(audio),
             "mime_type", session.getRecordingMime(), "context", Map.of("title", session.getTitle() == null ? "" : session.getTitle(),
                 "candidate_name", candidateName)));
-        HttpRequest request = HttpRequest.newBuilder(URI.create(aiBaseUrl + "/process-audio"))
-            .timeout(Duration.ofMinutes(12)).header("Content-Type", "application/json")
-            .POST(HttpRequest.BodyPublishers.ofString(payload)).build();
+        HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create(aiBaseUrl + "/process-audio"))
+            .timeout(Duration.ofMinutes(12)).header("Content-Type", "application/json");
+        if (aiSharedSecret != null && !aiSharedSecret.isBlank()) builder.header("X-AI-Key", aiSharedSecret);
+        HttpRequest request = builder.POST(HttpRequest.BodyPublishers.ofString(payload)).build();
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
         if (response.statusCode() != 200) throw new IllegalStateException("AI processing unavailable");
         return mapper.readTree(response.body());
