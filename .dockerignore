@@ -1,0 +1,16 @@
+.git
+**/node_modules
+**/dist
+**/target
+**/.env
+**/.env.*
+!app/.env.example
+**/*.pem
+**/*.key
+**/*service-account*.json
+**/*firebase-adminsdk*.json
+**/data/recordings
+.playwright-cli
+design
+firebase/node_modules
+AI/__pycache__

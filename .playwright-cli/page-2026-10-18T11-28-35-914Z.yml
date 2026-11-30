@@ -1,0 +1,35 @@
+- generic [ref=f5e3]:
+  - banner [ref=f5e4]:
+    - navigation [ref=f5e5]:
+      - link "CodeLock" [ref=f5e6] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f5e12]:
+        - generic [ref=f5e13]:
+          - generic [ref=f5e14]: Logged in as
+          - generic [ref=f5e15]: Proportion Review Candidate
+          - generic [ref=f5e16]: Candidate
+        - generic [ref=f5e17]: PR
+        - button "Logout" [ref=f5e18] [cursor=pointer]
+  - main [ref=f5e19]:
+    - generic [ref=f5e20]:
+      - generic [ref=f5e21]:
+        - generic [ref=f5e26]: Candidate Workspace
+        - heading "Join Interview Session" [level=1] [ref=f5e27]
+        - paragraph [ref=f5e28]: Enter the 6-character session code provided by your interviewer to start your assessment.
+      - generic [ref=f5e29]:
+        - generic [ref=f5e30]:
+          - generic [ref=f5e31]: Session Code
+          - textbox "ABCDEF" [active] [ref=f5e32]
+        - button "Join Session ↗" [disabled] [ref=f5e33]
+    - generic [ref=f5e34]:
+      - heading "Interview Checklist" [level=2] [ref=f5e35]
+      - generic [ref=f5e36]:
+        - generic [ref=f5e37]:
+          - generic [ref=f5e38]: 📹 Video & Audio
+          - text: Allow camera and microphone access when prompted for the call.
+        - generic [ref=f5e39]:
+          - generic [ref=f5e40]: 💻 Monaco Editor
+          - text: Write and run your solution directly in the in-browser IDE.
+        - generic [ref=f5e41]:
+          - generic [ref=f5e42]: ⚠️ Active Tab
+          - text: Stay focused on the session tab; tab switches are automatically logged.

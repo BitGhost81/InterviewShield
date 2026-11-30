@@ -1,0 +1,18 @@
+[    2133ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[    2294ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ https://localhost:5173/login:0
+[    2331ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://localhost:5173/favicon.ico:0
+[   27965ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[  220769ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[  358314ms] [LOG] [vite] server connection lost. Polling for restart... @ https://localhost:5173/@vite/client:864
+[  359373ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  361394ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  365436ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  370977ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/QV4BUA/problem:0
+[  374121ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  379060ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ https://localhost:5173/api/logs/QV4BUA/22:0
+[  380079ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[  380188ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ https://localhost:5173/api/sessions/QV4BUA/readiness:0
+[  380357ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ https://localhost:5173/api/sessions/QV4BUA/readiness:0
+[  391496ms] [LOG] [vite] server connection lost. Polling for restart... @ https://localhost:5173/@vite/client:864
+[  396132ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[  847743ms] [LOG] [vite] server connection lost. Polling for restart... @ https://localhost:5173/@vite/client:864

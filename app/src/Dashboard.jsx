@@ -13,7 +13,6 @@ export default function Dashboard() {
   const [historyLoading, setHistoryLoading] = useState(false);
   const [actionError, setActionError] = useState('');
   const [deletingCode, setDeletingCode] = useState(null);
-  const userId = localStorage.getItem('userId');
   const userName = localStorage.getItem('userName');
   const userRole = localStorage.getItem('userRole');
   const token = localStorage.getItem('token');
@@ -64,8 +63,7 @@ export default function Dashboard() {
     try {
       const res = await axios.post(`${API}/sessions`, {
         title: cleanTitle,
-        problemStatement: '',
-        createdBy: parseInt(userId)
+        problemStatement: ''
       }, { headers });
 
       const newSession = res.data;
@@ -113,7 +111,7 @@ export default function Dashboard() {
                 <path d="m5.7 10.6 2.7 2.7 5.8-6" stroke="#071014" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </span>
-            <span className="font-display font-bold text-lg tracking-tight">InterviewShield</span>
+            <span className="font-display font-bold text-lg tracking-tight">CodeLock</span>
           </Link>
 
           <div className="flex items-center gap-3.5">
@@ -354,7 +352,7 @@ function CandidateDashboardView({ userName, initials, logout, navigate }) {
                 <path d="m5.7 10.6 2.7 2.7 5.8-6" stroke="#071014" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </span>
-            <span className="font-display font-bold text-lg tracking-tight">InterviewShield</span>
+            <span className="font-display font-bold text-lg tracking-tight">CodeLock</span>
           </Link>
 
           <div className="flex items-center gap-3.5">

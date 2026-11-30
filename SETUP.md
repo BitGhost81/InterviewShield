@@ -1,174 +1,99 @@
-# InterviewShield — Team Setup
+# CodeLock local setup
 
-Follow these steps in order.
+## Prerequisites
 
-## 1. Clone the Repository
+- Java 17 and MySQL 8
+- Node.js and npm
+- Python 3.10+ with `python-dotenv`
+- `mkcert` for local HTTPS/WSS certificates
+- A Firebase project with Authentication initialized and Realtime Database enabled
+- A Gemini API key for real AI requests
 
-Open PowerShell and run:
+## 1. Database and backend environment
 
-```powershell
-git clone https://github.com/BitGhost81/InterviewShield.git
-cd InterviewSheild
+Create the database:
+
+```sql
+CREATE DATABASE interviewshield;
 ```
 
-## 2. Install Frontend Dependencies
+Set these in the environment that launches Spring Boot:
+
+```text
+DB_URL=jdbc:mysql://localhost:3306/interviewshield
+DB_USER=root
+DB_PASSWORD=<mysql-password>
+JWT_SECRET=<random-secret-of-at-least-32-UTF-8-bytes>
+FIREBASE_PROJECT_ID=<firebase-project-id>
+FIREBASE_SERVICE_ACCOUNT_PATH=<absolute-path-outside-repository>
+AI_BASE_URL=http://127.0.0.1:8000
+AUDIO_STORAGE_DIR=<absolute-private-persistent-directory>
+```
+
+Use the exact same `JWT_SECRET` for Spring and the Node relay. Never put it in a `VITE_*` variable or commit it. Protect `AUDIO_STORAGE_DIR`; it temporarily contains failed interview recordings. Spring runs on port `8081` and updates the local schema through the existing Hibernate configuration.
+
+Start the backend:
+
+```powershell
+cd backend
+.\mvnw.cmd spring-boot:run
+```
+
+## 2. Firebase browser configuration
+
+Copy `app/.env.example` to ignored `app/.env.local` and set the five `VITE_FIREBASE_*` values from the same Firebase project. These values identify the web app; service-account credentials remain server-side.
+
+In Firebase Console:
+
+1. Initialize Authentication. No sign-in provider is required for custom tokens.
+2. Add the local/deployment hostname to authorized domains when needed.
+3. Publish `firebase/database.rules.json` to the actual Realtime Database instance.
+4. Keep the database default-deny. Do not restore public read/write rules.
+
+See `PHASE_1B.md` for the complete access model and verification procedure.
+
+## 3. Local TLS and frontend
+
+From the repository root, run `setup.bat` once to generate ignored certificates in `app/` for localhost and the active LAN address. Then:
 
 ```powershell
 cd app
 npm install
+npm run dev
 ```
 
-## 3. Install mkcert
+Vite serves HTTPS on port `5173` and proxies `/api` to Spring. Optional frontend values are documented in `app/.env.example`, including the realtime URL and STUN/TURN settings.
 
-```powershell
-winget install FiloSottile.mkcert
-```
+## 4. Realtime relay
 
-Close PowerShell and open it again.
-
-## 4. Install the Local Certificate Authority
-
-```powershell
-mkcert -install
-```
-
-## 5. Find Your Computer's IP Address
-
-```powershell
-ipconfig
-```
-
-Find your `IPv4 Address`.
-
-Example:
-
-```
-192.168.1.25
-```
-
-Use your own IP address in the commands below.
-
-## 6. Generate the HTTPS Certificate
-
-Make sure you are inside the `app` folder:
-
-```powershell
-cd app
-```
-
-Generate the certificate:
-
-```powershell
-mkcert YOUR_IP localhost 127.0.0.1
-```
-
-Example:
-
-```powershell
-mkcert 192.168.1.25 localhost 127.0.0.1
-```
-
-## 7. Configure Frontend Environment Variables
-
-Replace `YOUR_IP` with your IPv4 address:
-
-```powershell
-setx VITE_REALTIME_URL "wss://YOUR_IP:1234"
-setx VITE_API_URL "/api"
-```
-
-Example:
-
-```powershell
-setx VITE_REALTIME_URL "wss://192.168.1.25:1234"
-setx VITE_API_URL "/api"
-```
-
-Close PowerShell and open it again after running these commands.
-
-## 8. Configure Database Environment Variables
-
-Set the MySQL database credentials used by the Spring Boot backend:
-
-```powershell
-setx DB_URL "jdbc:mysql://localhost:3306/InterviewShield"
-setx DB_USER "YOUR_MYSQL_USERNAME"
-setx DB_PASSWORD "YOUR_MYSQL_PASSWORD"
-```
-
-Example:
-
-```powershell
-setx DB_URL "jdbc:mysql://localhost:3306/InterviewShield"
-setx DB_USER "root"
-setx DB_PASSWORD "yourpassword"
-```
-
-Close PowerShell and open it again after running these commands.
-
-## 9. Create the Database
-
-Open MySQL and create the database:
-
-```sql
-CREATE DATABASE InterviewShield;
-```
-
-## 10. Start the Backend
-
-Open Terminal 1.
-
-From the project root:
-
-```powershell
-cd backend
-mvn spring-boot:run
-```
-
-Keep this terminal running.
-
-## 11. Start the Realtime Server
-
-Open Terminal 2:
+Start this from a second shell with the same `JWT_SECRET` used by Spring:
 
 ```powershell
 cd app
 npm run realtime
 ```
 
-Keep this terminal running.
+The relay uses WSS on port `1234` by default. `API_BASE_URL` can override its Spring API base, and `REALTIME_PORT` can override the relay port. In production behind Nginx/Caddy, set `REALTIME_TLS_ENABLED=false`, bind `REALTIME_HOST=127.0.0.1`, and proxy the public `/realtime` WebSocket path to the relay. For direct TLS, keep TLS enabled and set both `REALTIME_TLS_CERT_PATH` and `REALTIME_TLS_KEY_PATH`.
 
-## 12. Start the Frontend
+## 5. Python AI service
 
-Open Terminal 3:
+Set `GEMINI_API_KEY` outside source control, then start:
 
 ```powershell
-cd app
-npm run dev -- --host
+cd AI
+python gemini_copilot.py
 ```
 
-Keep this terminal running.
+The service listens on `127.0.0.1:8000` by default. `AI_HOST` and `AI_PORT` can override the bind address and port. Existing `GEMINI_TRANSCRIBE_MODEL` and `GEMINI_MODEL` overrides remain optional; do not change models as part of setup.
 
-## 13. Open the Application
+## Production configuration
 
-Vite will display a Network URL similar to:
+Build the frontend with `VITE_API_URL=/api` and leave `VITE_REALTIME_URL` unset when the reverse proxy serves `/api` and `/realtime` on the public HTTPS origin. Set `VITE_REALTIME_URL` only when the relay uses a separate public origin.
 
-```
-Network: https://192.168.1.25:5173/
-```
+Set `CORS_ALLOWED_ORIGIN_PATTERNS` to the exact public HTTPS origin, for example `https://codelock.example.com`. Spring's `PORT`, `JPA_SHOW_SQL`, and `JPA_DDL_AUTO` are configurable; keep the default local port and schema-update behavior for development.
 
-Open that URL in your browser.
+For coturn, publish UDP/TCP `3478`, TLS `5349`, and the configured UDP relay range. Build the frontend with comma-separated `VITE_TURN_URL` values for UDP, TCP, and TLS fallback plus the coturn username and credential. The TURN hostname must resolve publicly and its certificate must match that hostname.
 
-## Important
+## 6. Local verification
 
-Do NOT edit IP addresses inside the React source code.
-
-Each team member only needs to use their own IP address for:
-
-* HTTPS certificate generation
-* `VITE_REALTIME_URL`
-
-Each team member should also use their own MySQL username and password for:
-
-* `DB_USER`
-* `DB_PASSWORD`
+Use separate interviewer and candidate browsers. Verify setup/photos, fullscreen, code sync and Firebase fallback, live integrity updates, reconnect, WebRTC media, end-session audio upload, AI retry, and completed-session reopening. The automated test commands are documented in the phase handoff files.

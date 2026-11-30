@@ -1,0 +1,68 @@
+- generic [ref=f1e1]:
+  - generic [ref=f1e5]:
+    - banner [ref=f1e6]:
+      - generic [ref=f1e7]:
+        - generic [ref=f1e8]:
+          - link "CodeLock" [ref=f1e9] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f1e15]:
+            - generic [ref=f1e16]:
+              - generic [ref=f1e17]: "Session:"
+              - generic [ref=f1e18]: VAGXO4
+            - generic [ref=f1e19]:
+              - generic [ref=f1e20]:
+                - generic [ref=f1e22]: "Relay:"
+                - generic [ref=f1e23]: connected
+              - generic [ref=f1e24]: "|"
+              - generic [ref=f1e25]: Candidate
+              - generic [ref=f1e28]: Interviewer
+        - generic [ref=f1e31]:
+          - button "AI Copilot" [ref=f1e32] [cursor=pointer]
+          - button "End Session" [ref=f1e34] [cursor=pointer]
+          - button "← Back to Dashboard" [ref=f1e35] [cursor=pointer]
+    - main [ref=f1e36]:
+      - generic [ref=f1e37]:
+        - heading "Live Proctoring & Feed" [level=1] [ref=f1e41]
+        - generic [ref=f1e42]:
+          - generic [ref=f1e44]:
+            - generic [ref=f1e45]:
+              - heading "Live Video" [level=3] [ref=f1e48]
+              - generic [ref=f1e49]: waiting
+            - generic [ref=f1e50]:
+              - generic "Remote Peer video" [ref=f1e51]
+              - generic [ref=f1e52]: Remote Peer
+            - generic [ref=f1e53]:
+              - generic [ref=f1e54]:
+                - generic "Your video" [ref=f1e55]
+                - generic [ref=f1e56]: You
+              - generic [ref=f1e57]:
+                - button "Mute Mic" [ref=f1e58] [cursor=pointer]
+                - button "Camera Off" [ref=f1e59] [cursor=pointer]
+          - generic [ref=f1e60]:
+            - generic [ref=f1e61]: Candidate is connected. Live synchronization and proctoring are active.
+            - generic [ref=f1e64]:
+              - generic [ref=f1e65]:
+                - generic [ref=f1e66]:
+                  - img "UI Review Candidate" [ref=f1e67]
+                  - generic [ref=f1e68]:
+                    - generic [ref=f1e69]: UI Review Candidate
+                    - generic [ref=f1e70]: "Last activity: 10:07:32 AM"
+                - generic [ref=f1e71]:
+                  - generic [ref=f1e72]: "0"
+                  - generic [ref=f1e73]: focus losses
+              - generic [ref=f1e74]:
+                - button "View Full Report ↗" [ref=f1e75] [cursor=pointer]
+                - button "View Live Code 👁" [active] [ref=f1e76] [cursor=pointer]
+      - generic [ref=f1e78]:
+        - generic [ref=f1e79]:
+          - heading "Live Code Mirror — UI Review Candidate" [level=2] [ref=f1e82]
+          - generic [ref=f1e83]: Read-Only Mirror
+        - code [ref=f1e88]:
+          - generic [ref=f1e89]:
+            - textbox "Editor content"
+            - textbox [aria-hidden] [ref=f1e90]
+            - generic [ref=f1e93]: "1"
+            - generic [ref=f1e96]: // Write your solution here\n\n
+  - generic [ref=f1e103]:
+    - alert
+    - alert

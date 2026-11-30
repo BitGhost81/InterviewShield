@@ -1,0 +1,13 @@
+[     176ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[   22575ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[  242436ms] [LOG] [vite] server connection lost. Polling for restart... @ https://localhost:5173/@vite/client:864
+[  243447ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  245479ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  247686ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/api/sessions/QV4BUA/problem:0
+[  249520ms] [ERROR] WebSocket connection to 'wss://localhost:1234/' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ https://localhost:5173/src/realtime/realtimeClient.js:48
+[  264182ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[  264232ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ https://localhost:5173/api/sessions/QV4BUA/readiness:0
+[  264286ms] [ERROR] Failed to load resource: the server responded with a status of 500 () @ https://localhost:5173/api/sessions/QV4BUA/readiness:0
+[  275598ms] [LOG] [vite] server connection lost. Polling for restart... @ https://localhost:5173/@vite/client:864
+[  280234ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ https://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=824eb8aa:20102
+[  731853ms] [LOG] [vite] server connection lost. Polling for restart... @ https://localhost:5173/@vite/client:864

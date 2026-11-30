@@ -1,0 +1,584 @@
+- generic [ref=e3]:
+  - link "Skip to content" [ref=e4] [cursor=pointer]:
+    - /url: "#cl-main"
+  - banner [ref=e5]:
+    - link "CodeLock home" [ref=e6] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e11]: CodeLock
+    - navigation "Main navigation" [ref=e12]:
+      - link "The workspace" [ref=e13] [cursor=pointer]:
+        - /url: "#workspace"
+      - link "How it works" [ref=e14] [cursor=pointer]:
+        - /url: "#how-it-works"
+    - link "Sign in" [ref=e15] [cursor=pointer]:
+      - /url: /login
+  - main [ref=e18]:
+    - region [ref=e19]:
+      - generic [ref=e20]:
+        - paragraph [ref=e21]: Technical interviews, in context
+        - heading "See the thinking. Keep the context." [level=1] [ref=e23]: See the thinking.Keep the context.
+        - paragraph [ref=e24]: Live code. Face-to-face conversation. A clearer view of the interview.
+        - generic [ref=e25]:
+          - link "Create a session" [ref=e26] [cursor=pointer]:
+            - /url: /login
+          - link "Join a session" [ref=e29] [cursor=pointer]:
+            - /url: /login
+        - paragraph [ref=e32]: One session, from first question to final report.
+      - figure "The candidate writes. The interviewer follows." [ref=e33]:
+        - generic [ref=e34]:
+          - generic [ref=e35]: Inside a CodeLock session
+          - generic [ref=e37]: Illustrative preview
+        - group "Illustrative candidate workspace. Static example; no live session." [ref=e38]:
+          - generic [ref=e39]:
+            - generic [ref=e40]: CodeLock
+            - generic [ref=e45]: Two sum / Example session
+          - generic [ref=e46]:
+            - complementary [ref=e47]:
+              - generic [ref=e48]:
+                - paragraph [ref=e49]: The problem
+                - heading "Find the pair." [level=3] [ref=e50]
+                - paragraph [ref=e51]: Return the indices of two numbers that add up to the target.
+                - generic [ref=e52]:
+                  - generic [ref=e53]: numbers
+                  - code [ref=e54]: "[2, 7, 11, 15]"
+                  - generic [ref=e55]: target
+                  - code [ref=e56]: "9"
+              - generic [ref=e57]:
+                - paragraph [ref=e58]: Conversation
+                - generic [ref=e59]:
+                  - generic [ref=e60]: AM
+                  - generic [ref=e61]:
+                    - text: Alex Morgan
+                    - generic [ref=e62]: Interviewer · camera off
+                - generic [ref=e63]:
+                  - generic [ref=e64]: SC
+                  - generic [ref=e65]:
+                    - text: Sam Chen
+                    - generic [ref=e66]: Candidate · camera off
+            - generic [ref=e67]:
+              - generic [ref=e68]:
+                - generic [ref=e69]:
+                  - generic [ref=e70]: JS
+                  - text: solution.js
+                - generic [ref=e71]: JavaScript
+              - generic "Example JavaScript solution using a Map to find two numbers that add up to a target" [ref=e72]:
+                - generic [ref=e73]:
+                  - generic [aria-hidden] [ref=e74]: "1"
+                  - code [ref=e75]: "function findPair(numbers, target) {"
+                - generic [ref=e76]:
+                  - generic [aria-hidden] [ref=e77]: "2"
+                  - code [ref=e78]: const seen = new Map();
+                - generic [ref=e79]:
+                  - generic [aria-hidden] [ref=e80]: "3"
+                  - code
+                - generic [ref=e81]:
+                  - generic [aria-hidden] [ref=e82]: "4"
+                  - code [ref=e83]: "for (const [i, value] of numbers.entries()) {"
+                - generic [ref=e84]:
+                  - generic [aria-hidden] [ref=e85]: "5"
+                  - code [ref=e86]: const complement = target - value;
+                - generic [ref=e87]:
+                  - generic [aria-hidden] [ref=e88]: "6"
+                  - code
+                - generic [ref=e89]:
+                  - generic [aria-hidden] [ref=e90]: "7"
+                  - code [ref=e91]: "if (seen.has(complement)) {"
+                - generic [ref=e92]:
+                  - generic [aria-hidden] [ref=e93]: "8"
+                  - code [ref=e94]: return [seen.get(complement), i];
+                - generic [ref=e95]:
+                  - generic [aria-hidden] [ref=e96]: "9"
+                  - code [ref=e97]: "}"
+                - generic [ref=e98]:
+                  - generic [aria-hidden] [ref=e99]: "10"
+                  - code
+                - generic [ref=e100]:
+                  - generic [aria-hidden] [ref=e101]: "11"
+                  - code [ref=e102]: seen.set(value, i);
+                - generic [ref=e103]:
+                  - generic [aria-hidden] [ref=e104]: "12"
+                  - code [ref=e105]: "}"
+                - generic [ref=e106]:
+                  - generic [aria-hidden] [ref=e107]: "13"
+                  - code
+                - generic [ref=e108]:
+                  - generic [aria-hidden] [ref=e109]: "14"
+                  - code [ref=e110]: return [];
+                - generic [ref=e111]:
+                  - generic [aria-hidden] [ref=e112]: "15"
+                  - code [ref=e113]: "}"
+              - generic [ref=e114]:
+                - generic [ref=e115]: Example code
+                - generic [ref=e117]: UTF-8 / JavaScript
+            - complementary [aria-hidden] [ref=e118]:
+              - generic [ref=e119]:
+                - generic [ref=e120]:
+                  - paragraph [ref=e121]: AI Copilot
+                  - paragraph [ref=e124]: Interviewer asks
+                  - paragraph [ref=e125]: Suggest a follow-up about using a Map.
+                  - paragraph [ref=e126]: Copilot
+                  - paragraph [ref=e127]: Ask how the approach compares with checking every pair.
+                  - generic [ref=e128]: Ask a follow-up…
+                - generic [ref=e131]:
+                  - paragraph [ref=e132]: Integrity history
+                  - generic [ref=e138]:
+                    - text: Window lost focus
+                    - generic [ref=e139]: Example recorded event
+                  - generic [ref=e142]:
+                    - text: Window refocused
+                    - generic [ref=e143]: Context for your review
+            - complementary [aria-hidden] [ref=e144]:
+              - generic [ref=e145]:
+                - generic [ref=e146]: Session review
+                - heading [level=3] [ref=e149]: The solution. And the thinking.
+                - paragraph [ref=e150]: AI-assisted assessment
+                - paragraph [ref=e151]: Explained the lookup approach clearly. Follow up on complexity and edge cases.
+                - generic [ref=e153]:
+                  - generic [ref=e154]: Transcription
+                  - generic [ref=e155]: Completed
+                - paragraph [ref=e158]: “We can remember the values we’ve already seen, rather than search the whole array again.”
+                - generic [ref=e159]: Illustrative transcript and assessment
+    - generic [ref=e162]:
+      - paragraph [ref=e163]:
+        - text: A shared session.
+        - strong [ref=e164]: Two perspectives.
+      - link "Follow the interview" [ref=e165] [cursor=pointer]:
+        - /url: "#workspace"
+      - generic [aria-hidden] [ref=e168]: CODE / CONVERSATION / CONTEXT
+    - region [ref=e169]:
+      - generic [ref=e170]:
+        - generic [ref=e172]:
+          - generic [ref=e173]:
+            - paragraph [ref=e174]: One session. Every perspective.
+            - heading "The code stays central. The perspective changes." [level=2] [ref=e175]: The code stays central.The perspective changes.
+          - navigation "Example interview perspectives" [ref=e176]:
+            - button "01 Candidate" [ref=e177] [cursor=pointer]:
+              - generic [ref=e178]: "01"
+              - text: Candidate
+            - button "02 Interviewer" [ref=e179] [cursor=pointer]:
+              - generic [ref=e180]: "02"
+              - text: Interviewer
+            - button "03 Report" [ref=e181] [cursor=pointer]:
+              - generic [ref=e182]: "03"
+              - text: Report
+        - generic [ref=e183]:
+          - article [ref=e184]:
+            - generic [ref=e185]:
+              - generic [ref=e186]: 01 / Candidate
+              - heading "Space to work through it." [level=3] [ref=e187]
+              - paragraph [ref=e188]: A focused editor. The question in reach. Your interviewer beside you, from the first idea to the final solution.
+            - group "Illustrative candidate workspace. Static example; no live session." [ref=e189]:
+              - generic [ref=e190]:
+                - generic [ref=e191]: CodeLock
+                - generic [ref=e196]: Two sum / Example session
+                - generic [ref=e197]: Candidate workspace
+              - generic [ref=e198]:
+                - complementary [ref=e199]:
+                  - generic [ref=e200]:
+                    - paragraph [ref=e201]: The problem
+                    - heading "Find the pair." [level=3] [ref=e202]
+                    - paragraph [ref=e203]: Return the indices of two numbers that add up to the target.
+                    - generic [ref=e204]:
+                      - generic [ref=e205]: numbers
+                      - code [ref=e206]: "[2, 7, 11, 15]"
+                      - generic [ref=e207]: target
+                      - code [ref=e208]: "9"
+                  - generic [ref=e209]:
+                    - paragraph [ref=e210]: Conversation
+                    - generic [ref=e211]:
+                      - generic [ref=e212]: AM
+                      - generic [ref=e213]:
+                        - text: Alex Morgan
+                        - generic [ref=e214]: Interviewer · camera off
+                    - generic [ref=e218]:
+                      - generic [ref=e219]: SC
+                      - generic [ref=e220]:
+                        - text: Sam Chen
+                        - generic [ref=e221]: Candidate · camera off
+                    - generic "Illustrative call controls, not interactive" [ref=e225]:
+                      - generic [ref=e226]: Microphone
+                      - generic [ref=e230]: Camera
+                - generic [ref=e234]:
+                  - generic [ref=e235]:
+                    - generic [ref=e236]:
+                      - generic [ref=e237]: JS
+                      - text: solution.js
+                    - generic [ref=e238]: JavaScript
+                  - generic "Example JavaScript solution using a Map to find two numbers that add up to a target" [ref=e239]:
+                    - generic [ref=e240]:
+                      - generic [aria-hidden] [ref=e241]: "1"
+                      - code [ref=e242]: "function findPair(numbers, target) {"
+                    - generic [ref=e243]:
+                      - generic [aria-hidden] [ref=e244]: "2"
+                      - code [ref=e245]: const seen = new Map();
+                    - generic [ref=e246]:
+                      - generic [aria-hidden] [ref=e247]: "3"
+                      - code
+                    - generic [ref=e248]:
+                      - generic [aria-hidden] [ref=e249]: "4"
+                      - code [ref=e250]: "for (const [i, value] of numbers.entries()) {"
+                    - generic [ref=e251]:
+                      - generic [aria-hidden] [ref=e252]: "5"
+                      - code [ref=e253]: const complement = target - value;
+                    - generic [ref=e254]:
+                      - generic [aria-hidden] [ref=e255]: "6"
+                      - code
+                    - generic [ref=e256]:
+                      - generic [aria-hidden] [ref=e257]: "7"
+                      - code [ref=e258]: "if (seen.has(complement)) {"
+                    - generic [ref=e259]:
+                      - generic [aria-hidden] [ref=e260]: "8"
+                      - code [ref=e261]: return [seen.get(complement), i];
+                    - generic [ref=e262]:
+                      - generic [aria-hidden] [ref=e263]: "9"
+                      - code [ref=e264]: "}"
+                    - generic [ref=e265]:
+                      - generic [aria-hidden] [ref=e266]: "10"
+                      - code
+                    - generic [ref=e267]:
+                      - generic [aria-hidden] [ref=e268]: "11"
+                      - code [ref=e269]: seen.set(value, i);
+                    - generic [ref=e270]:
+                      - generic [aria-hidden] [ref=e271]: "12"
+                      - code [ref=e272]: "}"
+                    - generic [ref=e273]:
+                      - generic [aria-hidden] [ref=e274]: "13"
+                      - code
+                    - generic [ref=e275]:
+                      - generic [aria-hidden] [ref=e276]: "14"
+                      - code [ref=e277]: return [];
+                    - generic [ref=e278]:
+                      - generic [aria-hidden] [ref=e279]: "15"
+                      - code [ref=e280]: "}"
+                  - generic [ref=e281]:
+                    - generic [ref=e282]: Example code
+                    - generic [ref=e284]: UTF-8 / JavaScript
+                - complementary [aria-hidden] [ref=e285]:
+                  - generic [ref=e286]:
+                    - generic [ref=e287]:
+                      - paragraph [ref=e288]: AI Copilot
+                      - paragraph [ref=e291]: Interviewer asks
+                      - paragraph [ref=e292]: Suggest a follow-up about using a Map.
+                      - paragraph [ref=e293]: Copilot
+                      - paragraph [ref=e294]: Ask how the approach compares with checking every pair.
+                      - generic [ref=e295]: Ask a follow-up…
+                    - generic [ref=e298]:
+                      - paragraph [ref=e299]: Integrity history
+                      - generic [ref=e305]:
+                        - text: Window lost focus
+                        - generic [ref=e306]: Example recorded event
+                      - generic [ref=e309]:
+                        - text: Window refocused
+                        - generic [ref=e310]: Context for your review
+                - complementary [aria-hidden] [ref=e311]:
+                  - generic [ref=e312]:
+                    - generic [ref=e313]: Session review
+                    - heading [level=3] [ref=e316]: The solution. And the thinking.
+                    - paragraph [ref=e317]: AI-assisted assessment
+                    - paragraph [ref=e318]: Explained the lookup approach clearly. Follow up on complexity and edge cases.
+                    - generic [ref=e320]:
+                      - generic [ref=e321]: Transcription
+                      - generic [ref=e322]: Completed
+                    - paragraph [ref=e325]: “We can remember the values we’ve already seen, rather than search the whole array again.”
+                    - generic [ref=e326]: Illustrative transcript and assessment
+          - article [ref=e327]:
+            - generic [ref=e328]:
+              - generic [ref=e329]: 02 / Interviewer
+              - heading "A different view. The same thinking." [level=3] [ref=e330]
+              - paragraph [ref=e331]: Follow the code in a read-only mirror, keep the conversation in view, and ask Copilot when you need a second perspective.
+            - group "Illustrative interviewer workspace. Static example; no live session." [ref=e332]:
+              - generic [ref=e333]:
+                - generic [ref=e334]: CodeLock
+                - generic [ref=e339]: Two sum / Example session
+                - generic [ref=e340]: Read-only mirror
+              - generic [ref=e341]:
+                - complementary [ref=e342]:
+                  - generic [ref=e343]:
+                    - paragraph [ref=e344]: The problem
+                    - heading "Find the pair." [level=3] [ref=e345]
+                    - paragraph [ref=e346]: Return the indices of two numbers that add up to the target.
+                    - generic [ref=e347]:
+                      - generic [ref=e348]: numbers
+                      - code [ref=e349]: "[2, 7, 11, 15]"
+                      - generic [ref=e350]: target
+                      - code [ref=e351]: "9"
+                  - generic [ref=e352]:
+                    - paragraph [ref=e353]: Conversation
+                    - generic [ref=e354]:
+                      - generic [ref=e355]: AM
+                      - generic [ref=e356]:
+                        - text: Alex Morgan
+                        - generic [ref=e357]: Interviewer · camera off
+                    - generic [ref=e361]:
+                      - generic [ref=e362]: SC
+                      - generic [ref=e363]:
+                        - text: Sam Chen
+                        - generic [ref=e364]: Candidate · camera off
+                    - generic "Illustrative call controls, not interactive" [ref=e368]:
+                      - generic [ref=e369]: Microphone
+                      - generic [ref=e373]: Camera
+                - generic [ref=e377]:
+                  - generic [ref=e378]:
+                    - generic [ref=e379]:
+                      - generic [ref=e380]: JS
+                      - text: solution.js
+                    - generic [ref=e381]: Read only
+                  - generic "Example JavaScript solution using a Map to find two numbers that add up to a target" [ref=e382]:
+                    - generic [ref=e383]:
+                      - generic [aria-hidden] [ref=e384]: "1"
+                      - code [ref=e385]: "function findPair(numbers, target) {"
+                    - generic [ref=e386]:
+                      - generic [aria-hidden] [ref=e387]: "2"
+                      - code [ref=e388]: const seen = new Map();
+                    - generic [ref=e389]:
+                      - generic [aria-hidden] [ref=e390]: "3"
+                      - code
+                    - generic [ref=e391]:
+                      - generic [aria-hidden] [ref=e392]: "4"
+                      - code [ref=e393]: "for (const [i, value] of numbers.entries()) {"
+                    - generic [ref=e394]:
+                      - generic [aria-hidden] [ref=e395]: "5"
+                      - code [ref=e396]: const complement = target - value;
+                    - generic [ref=e397]:
+                      - generic [aria-hidden] [ref=e398]: "6"
+                      - code
+                    - generic [ref=e399]:
+                      - generic [aria-hidden] [ref=e400]: "7"
+                      - code [ref=e401]: "if (seen.has(complement)) {"
+                    - generic [ref=e402]:
+                      - generic [aria-hidden] [ref=e403]: "8"
+                      - code [ref=e404]: return [seen.get(complement), i];
+                    - generic [ref=e405]:
+                      - generic [aria-hidden] [ref=e406]: "9"
+                      - code [ref=e407]: "}"
+                    - generic [ref=e408]:
+                      - generic [aria-hidden] [ref=e409]: "10"
+                      - code
+                    - generic [ref=e410]:
+                      - generic [aria-hidden] [ref=e411]: "11"
+                      - code [ref=e412]: seen.set(value, i);
+                    - generic [ref=e413]:
+                      - generic [aria-hidden] [ref=e414]: "12"
+                      - code [ref=e415]: "}"
+                    - generic [ref=e416]:
+                      - generic [aria-hidden] [ref=e417]: "13"
+                      - code
+                    - generic [ref=e418]:
+                      - generic [aria-hidden] [ref=e419]: "14"
+                      - code [ref=e420]: return [];
+                    - generic [ref=e421]:
+                      - generic [aria-hidden] [ref=e422]: "15"
+                      - code [ref=e423]: "}"
+                  - generic [ref=e424]:
+                    - generic [ref=e425]: Example code
+                    - generic [ref=e427]: UTF-8 / JavaScript
+                - complementary [ref=e428]:
+                  - generic [ref=e429]:
+                    - generic [ref=e430]:
+                      - paragraph [ref=e431]: AI Copilot
+                      - paragraph [ref=e434]: Interviewer asks
+                      - paragraph [ref=e435]: Suggest a follow-up about using a Map.
+                      - paragraph [ref=e436]: Copilot
+                      - paragraph [ref=e437]: Ask how the approach compares with checking every pair.
+                      - generic [ref=e438]: Ask a follow-up…
+                    - generic [ref=e441]:
+                      - paragraph [ref=e442]: Integrity history
+                      - generic [ref=e448]:
+                        - text: Window lost focus
+                        - generic [ref=e449]: Example recorded event
+                      - generic [ref=e452]:
+                        - text: Window refocused
+                        - generic [ref=e453]: Context for your review
+                - complementary [aria-hidden] [ref=e454]:
+                  - generic [ref=e455]:
+                    - generic [ref=e456]: Session review
+                    - heading [level=3] [ref=e459]: The solution. And the thinking.
+                    - paragraph [ref=e460]: AI-assisted assessment
+                    - paragraph [ref=e461]: Explained the lookup approach clearly. Follow up on complexity and edge cases.
+                    - generic [ref=e463]:
+                      - generic [ref=e464]: Transcription
+                      - generic [ref=e465]: Completed
+                    - paragraph [ref=e468]: “We can remember the values we’ve already seen, rather than search the whole array again.”
+                    - generic [ref=e469]: Illustrative transcript and assessment
+          - article [ref=e472]:
+            - generic [ref=e473]:
+              - generic [ref=e474]: 03 / Report
+              - heading "The work stays. The context does, too." [level=3] [ref=e475]
+              - paragraph [ref=e476]: Return to the submitted solution, recorded integrity events, transcript and AI-assisted assessment after the session.
+            - group "Illustrative report workspace. Static example; no live session." [ref=e477]:
+              - generic [ref=e478]:
+                - generic [ref=e479]: CodeLock
+                - generic [ref=e484]: Two sum / Example session
+                - generic [ref=e485]: Session ended
+              - generic [ref=e486]:
+                - complementary [aria-hidden] [ref=e487]:
+                  - generic [ref=e488]:
+                    - paragraph [ref=e489]: The problem
+                    - heading [level=3] [ref=e490]: Find the pair.
+                    - paragraph [ref=e491]: Return the indices of two numbers that add up to the target.
+                    - generic [ref=e492]:
+                      - generic [ref=e493]: numbers
+                      - code [ref=e494]: "[2, 7, 11, 15]"
+                      - generic [ref=e495]: target
+                      - code [ref=e496]: "9"
+                  - generic [ref=e497]:
+                    - paragraph [ref=e498]: Conversation
+                    - generic [ref=e499]:
+                      - generic [ref=e500]: AM
+                      - generic [ref=e501]:
+                        - text: Alex Morgan
+                        - generic [ref=e502]: Interviewer · camera off
+                    - generic [ref=e506]:
+                      - generic [ref=e507]: SC
+                      - generic [ref=e508]:
+                        - text: Sam Chen
+                        - generic [ref=e509]: Candidate · camera off
+                    - generic [ref=e513]:
+                      - generic [ref=e514]: Microphone
+                      - generic [ref=e518]: Camera
+                - generic [ref=e522]:
+                  - generic [ref=e523]:
+                    - generic [ref=e524]:
+                      - generic [ref=e525]: JS
+                      - text: solution.js
+                    - generic [ref=e526]: Submitted solution
+                  - generic "Example JavaScript solution using a Map to find two numbers that add up to a target" [ref=e527]:
+                    - generic [ref=e528]:
+                      - generic [aria-hidden] [ref=e529]: "1"
+                      - code [ref=e530]: "function findPair(numbers, target) {"
+                    - generic [ref=e531]:
+                      - generic [aria-hidden] [ref=e532]: "2"
+                      - code [ref=e533]: const seen = new Map();
+                    - generic [ref=e534]:
+                      - generic [aria-hidden] [ref=e535]: "3"
+                      - code
+                    - generic [ref=e536]:
+                      - generic [aria-hidden] [ref=e537]: "4"
+                      - code [ref=e538]: "for (const [i, value] of numbers.entries()) {"
+                    - generic [ref=e539]:
+                      - generic [aria-hidden] [ref=e540]: "5"
+                      - code [ref=e541]: const complement = target - value;
+                    - generic [ref=e542]:
+                      - generic [aria-hidden] [ref=e543]: "6"
+                      - code
+                    - generic [ref=e544]:
+                      - generic [aria-hidden] [ref=e545]: "7"
+                      - code [ref=e546]: "if (seen.has(complement)) {"
+                    - generic [ref=e547]:
+                      - generic [aria-hidden] [ref=e548]: "8"
+                      - code [ref=e549]: return [seen.get(complement), i];
+                    - generic [ref=e550]:
+                      - generic [aria-hidden] [ref=e551]: "9"
+                      - code [ref=e552]: "}"
+                    - generic [ref=e553]:
+                      - generic [aria-hidden] [ref=e554]: "10"
+                      - code
+                    - generic [ref=e555]:
+                      - generic [aria-hidden] [ref=e556]: "11"
+                      - code [ref=e557]: seen.set(value, i);
+                    - generic [ref=e558]:
+                      - generic [aria-hidden] [ref=e559]: "12"
+                      - code [ref=e560]: "}"
+                    - generic [ref=e561]:
+                      - generic [aria-hidden] [ref=e562]: "13"
+                      - code
+                    - generic [ref=e563]:
+                      - generic [aria-hidden] [ref=e564]: "14"
+                      - code [ref=e565]: return [];
+                    - generic [ref=e566]:
+                      - generic [aria-hidden] [ref=e567]: "15"
+                      - code [ref=e568]: "}"
+                  - generic [ref=e569]:
+                    - generic [ref=e570]: Final submission
+                    - generic [ref=e572]: UTF-8 / JavaScript
+                - complementary [aria-hidden] [ref=e573]:
+                  - generic [ref=e574]:
+                    - generic [ref=e575]:
+                      - paragraph [ref=e576]: AI Copilot
+                      - paragraph [ref=e579]: Interviewer asks
+                      - paragraph [ref=e580]: Suggest a follow-up about using a Map.
+                      - paragraph [ref=e581]: Copilot
+                      - paragraph [ref=e582]: Ask how the approach compares with checking every pair.
+                      - generic [ref=e583]: Ask a follow-up…
+                    - generic [ref=e586]:
+                      - paragraph [ref=e587]: Integrity history
+                      - generic [ref=e593]:
+                        - text: Window lost focus
+                        - generic [ref=e594]: Example recorded event
+                      - generic [ref=e597]:
+                        - text: Window refocused
+                        - generic [ref=e598]: Context for your review
+                - complementary [ref=e599]:
+                  - generic [ref=e600]:
+                    - generic [ref=e601]: Session review
+                    - heading "The solution. And the thinking." [level=3] [ref=e604]: The solution.And the thinking.
+                    - paragraph [ref=e605]: AI-assisted assessment
+                    - paragraph [ref=e606]: Explained the lookup approach clearly. Follow up on complexity and edge cases.
+                    - generic [ref=e608]:
+                      - generic [ref=e609]: Transcription
+                      - generic [ref=e610]: Completed
+                    - paragraph [ref=e613]: “We can remember the values we’ve already seen, rather than search the whole array again.”
+                    - generic [ref=e614]: Illustrative transcript and assessment
+      - paragraph [ref=e615]: An illustrative interview, not a live session. Example names, code and report content.
+      - status [ref=e616]
+    - region [ref=e617]:
+      - generic [ref=e618]:
+        - paragraph [ref=e619]: Context, without the disconnect
+        - heading "More than a solution. The thinking behind it." [level=2] [ref=e620]: More than a solution.The thinking behind it.
+        - paragraph [ref=e621]: Stay in the conversation while the work stays in view. Then return to a record that brings the interview together.
+      - generic [ref=e622]:
+        - article [ref=e623]:
+          - generic [ref=e628]:
+            - heading "A conversation beside the code." [level=3] [ref=e629]
+            - paragraph [ref=e630]: Peer-to-peer video keeps both people in the same interview. The candidate writes; the interviewer watches a read-only mirror.
+        - article [ref=e631]:
+          - generic [ref=e636]:
+            - heading "Signals you can put in context." [level=3] [ref=e637]
+            - paragraph [ref=e638]: Focus and fullscreen events appear during the session and remain in its history. Observations for review, not a verdict on intent.
+        - article [ref=e639]:
+          - generic [ref=e643]:
+            - heading "Assistance, when you ask for it." [level=3] [ref=e644]
+            - paragraph [ref=e645]: Ask AI Copilot for a follow-up question or a technical explanation. After the interview, review the transcript and AI-assisted assessment.
+            - paragraph [ref=e646]: If processing fails, retry while the retained recording is available.
+    - region [ref=e647]:
+      - generic [ref=e648]:
+        - generic [ref=e649]:
+          - paragraph [ref=e650]: From invitation to understanding
+          - heading "One code gets you together. One record keeps the context." [level=2] [ref=e651]: One code gets you together.One record keeps the context.
+        - list [ref=e652]:
+          - listitem [ref=e653]:
+            - generic [ref=e654]: "01"
+            - heading "Create & share" [level=3] [ref=e657]
+            - paragraph [ref=e658]: Create a session and share its six-character code.
+          - listitem [ref=e659]:
+            - generic [ref=e660]: "02"
+            - heading "Get interview-ready" [level=3] [ref=e664]
+            - paragraph [ref=e665]: Check camera and microphone, then confirm a reference photo.
+          - listitem [ref=e666]:
+            - generic [ref=e667]: "03"
+            - heading "Work through it" [level=3] [ref=e670]
+            - paragraph [ref=e671]: Code, talk and follow the approach in one session.
+          - listitem [ref=e672]:
+            - generic [ref=e673]: "04"
+            - heading "Return to the evidence" [level=3] [ref=e676]
+            - paragraph [ref=e677]: Review the submission, integrity history and AI-assisted report.
+    - region [ref=e678]:
+      - generic [ref=e679]:
+        - paragraph [ref=e680]: The next conversation starts here
+        - heading "Make room for the real thinking." [level=2] [ref=e681]: Make room forthe real thinking.
+      - generic [ref=e682]:
+        - generic [ref=e683]:
+          - link "Create a session" [ref=e684] [cursor=pointer]:
+            - /url: /login
+          - link "Join a session" [ref=e687] [cursor=pointer]:
+            - /url: /login
+        - paragraph [ref=e690]: Sign in to create or join your interview session.
+      - generic [aria-hidden] [ref=e691]: "]"
+  - contentinfo [ref=e692]:
+    - link "CodeLock home" [ref=e693] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e698]: CodeLock
+    - paragraph [ref=e699]: Code. Conversation. Context.
+    - link "Sign in" [ref=e700] [cursor=pointer]:
+      - /url: /login
+    - generic [ref=e703]: © 2026 CodeLock

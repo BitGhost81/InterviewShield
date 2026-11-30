@@ -29,10 +29,14 @@ public class ActivityLogService {
     @Autowired
     private SessionRepository sessionRepository;
 
-    public Map<String, Object> saveLog(CreateLogRequest request) {
+    @Autowired
+    private SessionAuthorizationService authorization;
+
+    public Map<String, Object> saveLog(CreateLogRequest request, String email) {
+        authorization.requireCandidate(request.getSessionCode(), email);
         ActivityLog log = new ActivityLog();
         log.setSessionCode(request.getSessionCode());
-        log.setCandidateId(request.getCandidateId());
+        log.setCandidateId(authorization.requireUser(email).getId());
         log.setEventType(request.getEventType());
         log.setEventData(request.getEventData());
 
@@ -48,27 +52,32 @@ public class ActivityLogService {
     }
 
     public List<ActivityLog> getLogsBySession(String sessionCode) {
-        return activityLogRepository.findBySessionCode(sessionCode);
+        return activityLogRepository.findBySessionCodeOrderByCreatedAtAscIdAsc(sessionCode);
     }
 
     public List<ActivityLog> getLogsBySessionAndCandidate(String sessionCode, Long candidateId) {
-        return activityLogRepository.findBySessionCodeAndCandidateId(sessionCode, candidateId);
+        return activityLogRepository.findBySessionCodeAndCandidateIdOrderByCreatedAtAscIdAsc(sessionCode, candidateId);
     }
 
     public Map<String, Object> getReport(String sessionCode, Long candidateId) {
         List<ActivityLog> logs = activityLogRepository
-            .findBySessionCodeAndCandidateId(sessionCode, candidateId);
+            .findBySessionCodeAndCandidateIdOrderByCreatedAtAscIdAsc(sessionCode, candidateId);
 
         long tabSwitches = logs.stream()
-            .filter(l -> l.getEventType().equals("TAB_SWITCH"))
-            .count();
-
-        long snapshots = logs.stream()
-            .filter(l -> l.getEventType().equals("WEBCAM_SNAPSHOT"))
+            .filter(l -> "TAB_SWITCH".equals(l.getEventType()))
             .count();
 
         // Risk score formula — remember this for viva
-        int riskScore = (int) Math.min(100, (tabSwitches * 15) + (snapshots * 2));
+        long fullscreenExits = logs.stream()
+            .filter(l -> "FULLSCREEN_EXIT".equals(l.getEventType()))
+            .count();
+
+        long focusLosses = logs.stream()
+            .filter(l -> "FOCUS_LOST".equals(l.getEventType()))
+            .count();
+
+        long totalFocusLosses = focusLosses + tabSwitches;
+        int riskScore = (int) Math.min(100, (totalFocusLosses * 15) + (fullscreenExits * 20));
 
         Map<String, Object> report = new HashMap<>();
         report.put("sessionCode", sessionCode);
@@ -118,8 +127,9 @@ public class ActivityLogService {
         report.put("riskLevel", riskLevel);
 
         report.put("totalEvents", logs.size());
-        report.put("tabSwitches", tabSwitches);
-        report.put("snapshots", snapshots);
+        report.put("tabSwitches", totalFocusLosses);
+        report.put("focusLosses", totalFocusLosses);
+        report.put("fullscreenExits", fullscreenExits);
         report.put("riskScore", riskScore);
         report.put("logs", logs);
         return report;

@@ -1,13 +1,19 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { createServer as createHttpServer } from 'node:http';
 import { createServer as createHttpsServer } from 'node:https';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WebSocketServer, WebSocket } from 'ws';
 
 const PORT = Number(process.env.REALTIME_PORT || 1234);
+const HOST = process.env.REALTIME_HOST || '0.0.0.0';
+const TLS_ENABLED = process.env.REALTIME_TLS_ENABLED !== 'false';
 const API_BASE_URL = process.env.API_BASE_URL || 'http://localhost:8081/api';
-const JWT_SECRET = process.env.JWT_SECRET || 'interviewshield-secret-key-2026-very-long-string';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET || !JWT_SECRET.trim() || Buffer.byteLength(JWT_SECRET, 'utf8') < 32) {
+  throw new Error('JWT_SECRET must contain at least 32 UTF-8 bytes');
+}
 
 const ROLES = new Set(['candidate', 'interviewer']);
 const JOIN_SESSION = 'join_session';
@@ -16,24 +22,60 @@ const PRESENCE = 'presence';
 const CODE_SNAPSHOT = 'code_snapshot';
 const CODE_DELTA = 'code_delta';
 const CODE_RESYNC = 'code_resync';
-const TAB_SWITCH = 'tab_switch';
-const TAB_RETURN = 'tab_return';
+
+
+const FULLSCREEN_EXIT = 'fullscreen_exit';
+const FULLSCREEN_RESTORE = 'fullscreen_restore';
+const FOCUS_LOST = 'focus_lost';
+const FOCUS_RETURN = 'focus_return';
+const ACTIVITY_SAVED = 'activity_saved';
 const WEBRTC_OFFER = 'webrtc_offer';
 const WEBRTC_ANSWER = 'webrtc_answer';
 const WEBRTC_ICE_CANDIDATE = 'webrtc_ice_candidate';
 const ERROR = 'error';
 
-const rooms = new Map();
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const httpsServer = createHttpsServer({
-  key: readFileSync(resolve(__dirname, '192.168.1.9+2-key.pem')),
-  cert: readFileSync(resolve(__dirname, '192.168.1.9+2.pem')),
-});
 
-const wss = new WebSocketServer({ server: httpsServer });
+function getCertFiles() {
+  const configuredCert = process.env.REALTIME_TLS_CERT_PATH;
+  const configuredKey = process.env.REALTIME_TLS_KEY_PATH;
+  if (configuredCert || configuredKey) {
+    if (!configuredCert || !configuredKey) {
+      throw new Error('REALTIME_TLS_CERT_PATH and REALTIME_TLS_KEY_PATH must be set together');
+    }
+    return {
+      key: readFileSync(resolve(configuredKey)),
+      cert: readFileSync(resolve(configuredCert)),
+    };
+  }
+  const dir = __dirname;
+  if (existsSync(resolve(dir, 'cert.pem')) && existsSync(resolve(dir, 'key.pem'))) {
+    return {
+      key: readFileSync(resolve(dir, 'key.pem')),
+      cert: readFileSync(resolve(dir, 'cert.pem')),
+    };
+  }
+  const files = readdirSync(dir);
+  const keyFile = files.find(f => f.endsWith('-key.pem') || f === 'key.pem');
+  const certFile = files.find(f => f.endsWith('.pem') && !f.endsWith('-key.pem') && f !== 'key.pem');
+  if (keyFile && certFile) {
+    return {
+      key: readFileSync(resolve(dir, keyFile)),
+      cert: readFileSync(resolve(dir, certFile)),
+    };
+  }
+  throw new Error('No SSL certificates found in app directory. Please run setup.bat or mkcert.');
+}
 
-httpsServer.listen(PORT, '0.0.0.0', () => {
-  console.log(`Secure realtime WebSocket server running on wss://192.168.1.9:${PORT}`);
+const rooms = new Map();
+const realtimeServer = TLS_ENABLED ? createHttpsServer(getCertFiles()) : createHttpServer();
+
+const wss = new WebSocketServer({ server: realtimeServer });
+
+realtimeServer.listen(PORT, HOST, () => {
+  const scheme = TLS_ENABLED ? 'wss' : 'ws';
+  console.log(`Realtime WebSocket server running on port ${PORT} (${scheme}://${HOST}:${PORT})`);
 });
 
 wss.on('connection', (socket) => {
@@ -55,7 +97,16 @@ wss.on('connection', (socket) => {
     }
 
     if (message.type === JOIN_SESSION) {
-      await handleJoin(socket, message);
+      if (socket.joining) {
+        sendError(socket, 'already_joined', 'Session join is already in progress.');
+        return;
+      }
+      socket.joining = true;
+      try {
+        await handleJoin(socket, message);
+      } finally {
+        socket.joining = false;
+      }
       return;
     }
 
@@ -85,7 +136,32 @@ wss.on('connection', (socket) => {
       return;
     }
 
-    if ([CODE_SNAPSHOT, CODE_DELTA, CODE_RESYNC, TAB_SWITCH, TAB_RETURN,
+    if (message.type === 'problem_updated') {
+      if (socket.context.role !== 'interviewer') {
+        sendError(socket, 'unauthorized', 'Only the owner may announce problem updates.');
+        return;
+      }
+      const context = socket.context;
+      try {
+        const response = await fetch(`${API_BASE_URL}/sessions/${encodeURIComponent(context.sessionCode)}/problem`, {
+          headers: { Authorization: `Bearer ${context.token}` },
+          signal: AbortSignal.timeout(5000),
+        });
+        if (!response.ok) throw new Error('Problem unavailable');
+        const problem = await response.json();
+        if (problem.status !== 'ACTIVE' || socket.context !== context) return;
+        const room = rooms.get(context.sessionCode);
+        for (const peer of [room?.candidate, room?.interviewer]) {
+          send(peer, { type: 'problem_updated', sessionCode: context.sessionCode,
+            senderRole: 'server', senderId: 'server', payload: problem });
+        }
+      } catch {
+        sendError(socket, 'problem_unavailable', 'Saved problem could not be announced. It will be reread automatically.');
+      }
+      return;
+    }
+
+    if ([CODE_SNAPSHOT, CODE_DELTA, CODE_RESYNC, FULLSCREEN_EXIT, FULLSCREEN_RESTORE, FOCUS_LOST, FOCUS_RETURN, ACTIVITY_SAVED,
       WEBRTC_OFFER, WEBRTC_ANSWER, WEBRTC_ICE_CANDIDATE].includes(message.type)) {
       relaySessionMessage(socket, message);
       return;
@@ -129,11 +205,17 @@ async function handleJoin(socket, message) {
     return;
   }
 
-  const sessionExists = await verifySessionExists(sessionCode, token);
-  if (!sessionExists) {
-    sendError(socket, 'invalid_session', 'Session could not be verified.');
+  const participant = await validateParticipant(sessionCode, token);
+  if (!participant.valid) {
+    sendError(socket, participant.code, participant.message);
     return;
   }
+  if (normalizeRole(participant.role) !== requestedRole) {
+    sendError(socket, 'unauthorized', 'Authenticated participant role does not match requested role.');
+    return;
+  }
+  // The browser may close its probe while backend validation is pending.
+  if (socket.readyState !== WebSocket.OPEN) return;
 
   const room = getRoom(sessionCode);
   const existingSocket = room[requestedRole];
@@ -148,7 +230,7 @@ async function handleJoin(socket, message) {
     sessionCode,
     role: requestedRole,
     email: auth.email,
-    senderId: message.senderId ? String(message.senderId) : null,
+    senderId: String(participant.id),
     token,
   };
 
@@ -177,15 +259,18 @@ function notifyAndCloseSession(sessionCode, code, message) {
   const room = rooms.get(sessionCode);
   if (!room) return;
 
-  for (const peer of [room.candidate, room.interviewer]) {
+  // Retrieve active peers before any teardown
+  const peers = [room.candidate, room.interviewer].filter(Boolean);
+
+  // Send the session_ended notification to all currently connected peers
+  for (const peer of peers) {
     sendError(peer, code, message);
   }
 
-  for (const peer of [room.candidate, room.interviewer]) {
-    if (peer) {
-      removeSocket(peer);
-      closeSocket(peer, 1000, 'Session ended');
-    }
+  // Remove context and close sockets
+  for (const peer of peers) {
+    removeSocket(peer);
+    closeSocket(peer, 1000, 'Session ended');
   }
 
   rooms.delete(sessionCode);
@@ -259,7 +344,7 @@ function relaySessionMessage(socket, message) {
     return;
   }
 
-  if ([TAB_SWITCH, TAB_RETURN].includes(message.type) && socket.context.role !== 'candidate') {
+  if ([FULLSCREEN_EXIT, FULLSCREEN_RESTORE, FOCUS_LOST, FOCUS_RETURN, ACTIVITY_SAVED].includes(message.type) && socket.context.role !== 'candidate') {
     sendError(socket, 'unauthorized', 'Only the candidate may send tab activity alerts.');
     return;
   }
@@ -275,21 +360,36 @@ function relaySessionMessage(socket, message) {
     sessionCode: socket.context.sessionCode,
     senderRole: socket.context.role,
     senderId: socket.context.senderId,
-    payload: message.payload || {},
+    payload: socket.context.role === 'candidate'
+      && [FULLSCREEN_EXIT, FULLSCREEN_RESTORE, FOCUS_LOST, FOCUS_RETURN, ACTIVITY_SAVED].includes(message.type)
+      ? { ...(message.payload || {}), candidateId: socket.context.senderId }
+      : (message.payload || {}),
   });
 }
 
-async function verifySessionExists(sessionCode, token) {
+async function validateParticipant(sessionCode, token) {
   try {
-    const response = await fetch(`${API_BASE_URL}/sessions/${encodeURIComponent(sessionCode)}`, {
+    const response = await fetch(`${API_BASE_URL}/sessions/${encodeURIComponent(sessionCode)}/participation`, {
+      method: 'POST',
       headers: { Authorization: `Bearer ${token}` },
     });
 
-    if (!response.ok) return false;
-    const session = await response.json();
-    return session.status === 'ACTIVE';
+    if (!response.ok) {
+      return {
+        valid: false,
+        code: response.status === 409 ? 'session_occupied' : (response.status === 403 || response.status === 401 ? 'unauthorized' : 'invalid_session'),
+        message: 'Session participation could not be authorized.',
+      };
+    }
+    const participant = await response.json();
+    return {
+      ...participant,
+      valid: participant.status === 'ACTIVE' && participant.id != null && ROLES.has(normalizeRole(participant.role)),
+      code: 'invalid_session',
+      message: 'Session participation could not be verified.',
+    };
   } catch {
-    return false;
+    return { valid: false, code: 'invalid_session', message: 'Session could not be verified.' };
   }
 }
 
@@ -328,16 +428,19 @@ function verifyToken(token) {
 
   let claims;
   try {
+    if (JSON.parse(base64UrlDecode(header)).alg !== 'HS256') {
+      return { valid: false, reason: 'JWT algorithm must be HS256.' };
+    }
     claims = JSON.parse(base64UrlDecode(payload));
   } catch {
     return { valid: false, reason: 'JWT token payload is invalid.' };
   }
 
-  if (!claims.sub || !claims.role) {
+  if (!claims || typeof claims.sub !== 'string' || !claims.sub || typeof claims.role !== 'string' || !claims.role) {
     return { valid: false, reason: 'JWT token is missing required claims.' };
   }
 
-  if (claims.exp && Date.now() >= claims.exp * 1000) {
+  if (!Number.isFinite(claims.exp) || Date.now() >= claims.exp * 1000) {
     return { valid: false, reason: 'JWT token has expired.' };
   }
 
@@ -349,6 +452,7 @@ function verifyToken(token) {
 }
 
 function sendError(socket, code, message) {
+  if (!socket) return;
   send(socket, {
     type: ERROR,
     sessionCode: socket.context?.sessionCode || null,
@@ -364,6 +468,7 @@ function send(socket, message) {
 }
 
 function closeSocket(socket, code, reason) {
+  if (!socket) return;
   if (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING) {
     socket.close(code, reason);
   }

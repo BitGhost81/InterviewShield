@@ -1,1 +1,21 @@
-app/*.pemapp/*.pem 
+# Certificates and private keys must be provisioned outside source control.
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+# Local environment files — never commit these (use .env.example as the template)
+.env
+.env.local
+.env.*.local
+app/.env
+app/.env.local
+app/.env.development
+app/.env.development.local
+app/.env.production
+app/.env.production.local
+AI/__pycache__/
+# Keep Firebase service-account private keys outside the repository.
+**/*service-account*.json
+**/*firebase-adminsdk*.json
+**/data/recordings/

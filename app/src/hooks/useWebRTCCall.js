@@ -1,7 +1,24 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MESSAGE_TYPES } from '../realtime/messages';
+import { createInterviewRecorder } from '../media/audioRecorder';
 
-const ICE_SERVERS = [{ urls: 'stun:stun.l.google.com:19302' }];
+function getIceServers() {
+    const servers = [];
+    const stunUrl = import.meta.env.VITE_STUN_URL || 'stun:stun.l.google.com:19302';
+    const stunUrls = stunUrl.split(',').map(url => url.trim()).filter(Boolean);
+    servers.push({ urls: stunUrls.length === 1 ? stunUrls[0] : stunUrls });
+
+    const turnUrl = import.meta.env.VITE_TURN_URL;
+    if (turnUrl) {
+        const turnUrls = turnUrl.split(',').map(url => url.trim()).filter(Boolean);
+        servers.push({
+            urls: turnUrls.length === 1 ? turnUrls[0] : turnUrls,
+            username: import.meta.env.VITE_TURN_USERNAME || '',
+            credential: import.meta.env.VITE_TURN_CREDENTIAL || '',
+        });
+    }
+    return servers;
+}
 
 export function useWebRTCCall({ isInitiator, peerConnected, sendSignal }) {
     const localVideoRef = useRef(null);
@@ -14,6 +31,18 @@ export function useWebRTCCall({ isInitiator, peerConnected, sendSignal }) {
     const [callStatus, setCallStatus] = useState('waiting');
     const [microphoneEnabled, setMicrophoneEnabled] = useState(true);
     const [cameraEnabled, setCameraEnabled] = useState(true);
+    const recorderRef = useRef(null);
+    const [recordingError, setRecordingError] = useState('');
+    const mediaGenerationRef = useRef(0);
+    const attachRecording = useCallback((local, remote) => {
+        if (isInitiator) return;
+        if (!recorderRef.current) recorderRef.current = createInterviewRecorder({
+            AudioContextClass: window.AudioContext || window.webkitAudioContext,
+            MediaRecorderClass: window.MediaRecorder,
+            onError: setRecordingError,
+        });
+        recorderRef.current.attach(local, remote);
+    }, [isInitiator]);
 
     useEffect(() => { sendSignalRef.current = sendSignal; }, [sendSignal]);
 
@@ -25,7 +54,12 @@ export function useWebRTCCall({ isInitiator, peerConnected, sendSignal }) {
         }
 
         try {
+            const generation = mediaGenerationRef.current;
             const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+            if (generation !== mediaGenerationRef.current) {
+                stream.getTracks().forEach(track => track.stop());
+                throw new Error('Interview page closed');
+            }
             streamRef.current = stream;
             if (localVideoRef.current) localVideoRef.current.srcObject = stream;
             setMediaStatus('ready');
@@ -46,14 +80,17 @@ export function useWebRTCCall({ isInitiator, peerConnected, sendSignal }) {
         peerConnectionRef.current = null;
         queuedCandidatesRef.current = [];
         if (remoteVideoRef.current) remoteVideoRef.current.srcObject = null;
-    }, []);
+        attachRecording(streamRef.current, null);
+    }, [attachRecording]);
 
     const createPeerConnection = useCallback(async () => {
         const existing = peerConnectionRef.current;
         if (existing && existing.connectionState !== 'closed') return existing;
 
+        const generation = mediaGenerationRef.current;
         const stream = await getLocalStream();
-        const peer = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+        if (generation !== mediaGenerationRef.current) throw new Error('Interview page closed');
+        const peer = new RTCPeerConnection({ iceServers: getIceServers() });
         peerConnectionRef.current = peer;
         stream.getTracks().forEach((track) => peer.addTrack(track, stream));
 
@@ -66,6 +103,7 @@ export function useWebRTCCall({ isInitiator, peerConnected, sendSignal }) {
         };
         peer.ontrack = (event) => {
             if (remoteVideoRef.current) remoteVideoRef.current.srcObject = event.streams[0];
+            attachRecording(stream, event.streams[0]);
         };
         peer.onconnectionstatechange = () => {
             const state = peer.connectionState;
@@ -74,7 +112,7 @@ export function useWebRTCCall({ isInitiator, peerConnected, sendSignal }) {
             if (state === 'disconnected') setCallStatus('disconnected');
         };
         return peer;
-    }, [getLocalStream]);
+    }, [getLocalStream, attachRecording]);
 
     const flushQueuedCandidates = useCallback(async (peer) => {
         const queued = queuedCandidatesRef.current.splice(0);
@@ -127,9 +165,12 @@ export function useWebRTCCall({ isInitiator, peerConnected, sendSignal }) {
 
     useEffect(() => {
         return () => {
+            mediaGenerationRef.current += 1;
             closePeerConnection();
             streamRef.current?.getTracks().forEach((track) => track.stop());
             streamRef.current = null;
+            void recorderRef.current?.dispose();
+            recorderRef.current = null;
         };
     }, [closePeerConnection]);
 
@@ -146,6 +187,8 @@ export function useWebRTCCall({ isInitiator, peerConnected, sendSignal }) {
         }
     }, [closePeerConnection, isInitiator, peerConnected, startCall]);
 
+    const stopRecording = useCallback(() => recorderRef.current?.stop() || Promise.resolve(null), []);
+
     const toggleMicrophone = () => {
         const enabled = !microphoneEnabled;
         streamRef.current?.getAudioTracks().forEach((track) => { track.enabled = enabled; });
@@ -158,5 +201,5 @@ export function useWebRTCCall({ isInitiator, peerConnected, sendSignal }) {
     };
 
     return { localVideoRef, remoteVideoRef, mediaStatus, callStatus, microphoneEnabled, cameraEnabled,
-        toggleMicrophone, toggleCamera, retryCall: startCall, handleSignal };
+        toggleMicrophone, toggleCamera, retryCall: startCall, handleSignal, stopRecording, recordingError };
 }

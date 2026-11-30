@@ -1,0 +1,35 @@
+- generic [ref=f2e3]:
+  - banner [ref=f2e4]:
+    - navigation [ref=f2e5]:
+      - link "CodeLock" [ref=f2e6] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f2e12]:
+        - generic [ref=f2e13]:
+          - generic [ref=f2e14]: Logged in as
+          - generic [ref=f2e15]: Layout Review Candidate
+          - generic [ref=f2e16]: Candidate
+        - generic [ref=f2e17]: LR
+        - button "Logout" [ref=f2e18] [cursor=pointer]
+  - main [ref=f2e19]:
+    - generic [ref=f2e20]:
+      - generic [ref=f2e21]:
+        - generic [ref=f2e26]: Candidate Workspace
+        - heading "Join Interview Session" [level=1] [ref=f2e27]
+        - paragraph [ref=f2e28]: Enter the 6-character session code provided by your interviewer to start your assessment.
+      - generic [ref=f2e29]:
+        - generic [ref=f2e30]:
+          - generic [ref=f2e31]: Session Code
+          - textbox "ABCDEF" [active] [ref=f2e32]
+        - button "Join Session ↗" [disabled] [ref=f2e33]
+    - generic [ref=f2e34]:
+      - heading "Interview Checklist" [level=2] [ref=f2e35]
+      - generic [ref=f2e36]:
+        - generic [ref=f2e37]:
+          - generic [ref=f2e38]: 📹 Video & Audio
+          - text: Allow camera and microphone access when prompted for the call.
+        - generic [ref=f2e39]:
+          - generic [ref=f2e40]: 💻 Monaco Editor
+          - text: Write and run your solution directly in the in-browser IDE.
+        - generic [ref=f2e41]:
+          - generic [ref=f2e42]: ⚠️ Active Tab
+          - text: Stay focused on the session tab; tab switches are automatically logged.
